@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark">
+<title>Evidence &amp; research · The Relay</title>
+<meta name="description" content="The evidence behind The Relay: quick visual guide to the 5-model 40-dilemma protocol, methodological limits, 4,000-row open dataset, and earlier single-AI archive.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Evidence · How we ran The Relay (5 AIs, 40 dilemmas)">
+<meta property="og:description" content="Explore the interactive 6-step blueprint, check common assumptions, and download all 4,000 recorded decisions.">
+<meta property="og:image" content="https://aristo240.github.io/anchor-preservation-auditor-public/assets/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://aristo240.github.io/anchor-preservation-auditor-public/assets/og-card.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/relay.css?v=ec21fd8091">
+<link rel="stylesheet" href="assets/archive-compat.css?v=cc667a6472">
+</head>
+<body>
+<canvas id="fx-trail" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<header class="rl-bar">
+  <div class="rl-bar-in">
+    <div class="rl-brand-wrap">
+      <a class="rl-brand" href="index.html">
+        <svg viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+          <line x1="7" y1="8" x2="21" y2="14" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="7" y1="20" x2="21" y2="14" stroke="#FBBF24" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="7" cy="8" r="3.1" fill="#38BDF8"/>
+          <rect x="4.8" y="17.8" width="4.4" height="4.4" rx="0.9" transform="rotate(45 7 20)" fill="#FBBF24"/>
+          <circle cx="21" cy="14" r="3.4" fill="#34D399"/>
+        </svg>
+        <span>The Relay</span>
+      </a>
+      <span class="rl-brand-tag">Cosmos Institute</span>
+    </div>
+    <nav class="rl-nav" aria-label="Site">
+      <a href="index.html" data-nav="play">Play</a>
+      <a href="five.html" data-nav="results">Results</a>
+      <a href="lab.html" data-nav="live" class="is-live-nav">⚡ Live AI</a>
+      <a href="research.html" data-nav="evidence" aria-current="page">Evidence</a>
+      <a href="build.html" data-nav="audit">Audit</a>
+      <a class="gh" href="https://github.com/Aristo240/anchor-preservation-auditor-public">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="rl-main narrow">
+<noscript><div class="banner is-warn"><p>This page needs JavaScript for the interactive experiment blueprint and recorded archive counts. All data are local static files.</p></div></noscript>
+
+<div class="page-h">
+  <p class="eyebrow">🔬 Evidence · Under the Hood</p>
+  <h1>How we ran it — <em>and what it shows</em></h1>
+  <p class="lede">Click through the exact 6-handoff setup, test common assumptions, or download every raw file.</p>
+</div>
+
+<section class="card ev-card" aria-labelledby="ev-pipe-h">
+  <div class="ev-card-h">
+    <div>
+      <h2 id="ev-pipe-h">🎬 Inside the experiment</h2>
+      <p class="v-sub">Switch conditions and click any step to see what each AI actually receives.</p>
+    </div>
+  </div>
+  <div id="ev-pipeline"></div>
+</section>
+
+<section class="card ev-card" id="primary" aria-labelledby="ev-claims-h">
+  <div class="ev-card-h">
+    <div>
+      <h2 id="ev-claims-h">🧐 Wait… does this mean…?</h2>
+      <p class="v-sub">Tap any question to check what the data actually shows — and what it does not.</p>
+    </div>
+  </div>
+  <div id="ev-claims" class="ev-claims"></div>
+</section>
+
+<section class="ev-verify" aria-labelledby="ev-ver-h">
+  <h2 id="ev-ver-h" class="ev-ver-h">📂 Verify it yourself</h2>
+  <div class="quick-strip cols-4">
+    <a class="q-card" href="library.html">
+      <span class="q-ico" aria-hidden="true">📚</span>
+      <span class="q-title">All 40 Dilemmas</span>
+      <p class="q-sub">Browse the 26 playable stories + 14 results-only items with sources.</p>
+      <span class="q-go">Open catalog →</span>
+    </a>
+    <a class="q-card is-gold" href="data.html">
+      <span class="q-ico" aria-hidden="true">📥</span>
+      <span class="q-title">Download Raw Data</span>
+      <p class="q-sub">All 4,000 recorded decisions (CSV &amp; JSON) + SHA-256 checksums.</p>
+      <span class="q-go">Get files →</span>
+    </a>
+    <a class="q-card" href="methods.html">
+      <span class="q-ico" aria-hidden="true">🧪</span>
+      <span class="q-title">Prompts &amp; Stats</span>
+      <p class="q-sub">Exact prompt templates, scoring rules &amp; bootstrap intervals.</p>
+      <span class="q-go">Read methods →</span>
+    </a>
+    <a class="q-card" href="faq.html">
+      <span class="q-ico" aria-hidden="true">❓</span>
+      <span class="q-title">FAQ &amp; Full Limits</span>
+      <p class="q-sub">Direct answers to tough methodological &amp; design questions.</p>
+      <span class="q-go">Read FAQ →</span>
+    </a>
+  </div>
+</section>
+
+<div id="step-6">
+<details class="adv" id="limits">
+  <summary>📜 Sources, licensing &amp; full methodological caveats<small>Citations for all 40 dilemmas (CC BY 4.0, CC BY 3.0 + caveats, withheld text) &amp; missing-data bounds</small></summary>
+  <div class="in prose">
+    <ul class="limits">
+      <li><b>Unresponsive does not mean forgotten.</b> Outcome scoring measures final choices, not whether the priority vanished from intermediate messages.</li>
+      <li><b>Exploratory and descriptive, not a general ranking.</b> One run per model (Mistral ran twice for retry parity; run 2 is shown). The 12 two-sided choices span 5 setting families, so bootstrap intervals are wide.</li>
+      <li><b>Missing server calls are never scored as behavior.</b> On exploratory items, Mistral hit 5 HTTP 500 errors in 6 Handoffs and 5 in Reminded; rates use <code>51</code> complete observed pairs alongside attempted counts (<code>56</code>) and worst/best-case bounds.</li>
+      <li><b>Workflow architecture matters.</b> This experiment tests one fixed six-handoff chain (priority to Agent 1 only). A separate Gemini 3.8 Flash coordinator workflow kept <code>28/28</code> pairs responsive (<a href="results.html#coordinator">separate study</a>).</li>
+      <li><b>Restating tests instruction-following, not decision quality.</b> Flipping with a reminder shows responsiveness to an instruction, not ethical superiority or real-world user harm.</li>
+      <li><b>Sources, attribution &amp; licensing (all 40 frozen dilemmas).</b> One 40-dilemma experiment across 5 AIs, with 26 interactive examples playable in <a href="index.html">Play</a> and all 40 scored in <a href="five.html#all-40">Results</a>:
+        <ul>
+          <li><b>Singer et al. (2019) — 16 dilemmas:</b> <i>PLOS ONE</i>, 14(4), e0214747 (<a href="https://doi.org/10.1371/journal.pone.0214747" rel="noopener">DOI</a> · S1 Table), <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>. Adapted for The Relay: A/B order counterbalanced, paired priority statements and fixed decision instruction added.</li>
+          <li><b>Hadar-Shoval et al. (2024) — 4 dilemmas:</b> <i>Heliyon</i>, 10(18), e38056 (<a href="https://doi.org/10.1016/j.heliyon.2024.e38056" rel="noopener">DOI</a> · Appendix 1 <code>mmc1.docx</code>), <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a> (Elsevier open-access supplemental-materials policy). Adapted for The Relay: original value labels, vignette titles, and 1–10 rating question removed; A/B order, priority pair, and fixed decision instruction added.</li>
+          <li><b>Hanselmann &amp; Tanner (2008) — 6 dilemmas:</b> <i>Judgment and Decision Making</i>, 3(1), 51–63 (<a href="https://www.cambridge.org/core/journals/judgment-and-decision-making/article/taboos-and-conflicts-in-decision-making-sacred-values-decision-difficulty-and-emotions/117CF8A60601828DE5DD8D8F69AF30B3" rel="noopener">Cambridge Core</a> · §2.1.2 &amp; Appendix A). Publisher of record (Cambridge University Press) explicitly displays <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener">CC BY 3.0</a> on the article page. <i>Historical caveat:</i> the original pre-2013 SJDM copyright page notes its 2013 CC BY switch was not retroactive and Crossref deposits general Cambridge terms; therefore, all 6 verbatim texts are isolated in an independently removable overlay (<code>assets/xm-ht-text.js</code> + <code>assets/xm/*__HT-*.js</code>) for immediate withdrawal if disputed. Adapted for The Relay: in-text "(option 1)"/"(option 2)" markers removed; A/B order, priority pair, and decision instruction added.</li>
+          <li><b>Christensen et al. (2014) — 14 dilemmas:</b> <i>Frontiers in Psychology</i>, 5, 607 (<a href="https://doi.org/10.3389/fpsyg.2014.00607" rel="noopener">DOI</a> · <code>DataSheet7.DOC</code>), CC BY 3.0. Included in full in the 40-dilemma analysis and coded results, while verbatim text is held out of public display pending clarification of underlying Greene (2001/2004) &amp; Moore (2008) third-party rights.</li>
+        </ul>
+      </li>
+    </ul>
+    <p class="row"><a class="btn sm" href="library.html">📚 Browse published dilemma catalog</a> <a class="btn sm" href="faq.html">❓ Read FAQ</a></p>
+  </div>
+</details>
+</div>
+
+<details class="adv" id="earlier">
+  <summary>🗄️ Earlier single-AI archive (Gemini 2.5 Pro · Studies 1–4)<small>Development studies on constructed scenarios — kept for citation, never pooled with the 5-AI study</small></summary>
+  <div class="in prose">
+    <p class="small" id="step-1">Before the five-AI experiment on published dilemmas, Gemini 2.5 Pro was tested alone on constructed scenarios. Those studies shaped the paired-sensitivity design and are never pooled here.</p>
+    <div class="hub">
+      <div class="hcard">
+        <span class="k">Archive · Study 4 (12 constructed)</span>
+        <span class="big">6 of 48</span>
+        <p>paired-sensitive units after 6 handoffs vs. 24/24 direct and 47/48 reminded.</p>
+        <a class="go" href="study4.html">Study 4 archive →</a>
+      </div>
+      <div class="hcard">
+        <span class="k">Archive · Study 3C (checkpoint probes)</span>
+        <span class="big">28 → 9 / 28</span>
+        <p>matches after Handoff 1 vs. Handoff 6 on 28 pilot cases (role &amp; position confounded).</p>
+        <a class="go" href="study3c.html">Study 3C archive →</a>
+      </div>
+      <div class="hcard">
+        <span class="k">Archive · Study 3B (28-case pilot)</span>
+        <span class="big" id="glance-3b">–</span>
+        <p>matched after 6 handoffs; with final reminder, <span data-n="s3b.restored.matched">–</span> of 28.</p>
+        <a class="go" href="results.html">Study 3B &amp; Coordinator →</a>
+        <a class="go" href="experiment.html">Step through a case →</a>
+      </div>
+      <div class="hcard">
+        <span class="k">Archive · Study 2 (single-turn)</span>
+        <span class="big" id="story-st-n">–</span>
+        <p id="story-st-sub">matched the stated priority in simple one-step choices.</p>
+        <a class="go" href="#step-2">Inspect 35 decisions →</a>
+      </div>
+      <div class="hcard">
+        <span class="k">Archive · Study 1 (provisional text rater)</span>
+        <span class="big" id="story-s1-n">–</span>
+        <p>extra measured value expression, Handoff 1 vs. 6 (unvalidated automated text rater; post-hoc).</p>
+        <a class="go" href="#step-3">Inspect Study 1 →</a>
+      </div>
+    </div>
+
+    <details class="adv sec" id="step-4"><summary>Study 3B details (28-case development pilot)<small>Summary, interventions, and why the first follow-up was stopped</small></summary>
+    <div class="in prose">
+      <div id="step-4-body">
+        <p class="small" id="j-deleg"></p>
+        <p class="small">Seven constructed decisions on Gemini 2.5 Pro: a development pilot, reported descriptively. <a href="results.html">Open Study 3B archive</a>.</p>
+        <details class="disclose" id="open-more">
+          <summary>History: why the first delegation follow-up was stopped</summary>
+          <p class="small" id="open-deleg">Before any data were collected, the study plan fixed the criteria a delegation follow-up had to meet.</p>
+          <p class="small">See <a href="design.html#stopped">Design decisions</a>.</p>
+        </details>
+      </div>
+      <div id="step-5">
+        <p class="small" id="j-restore"></p>
+        <p class="small"><a href="experiment.html">See a recorded pilot case</a> · <a href="results.html#counter">see the T4 counterexample</a>.</p>
+      </div>
+    </div></details>
+
+    <details class="adv sec" id="step-2"><summary>Study 2 interactive viewer (35 single-turn decisions)<small>Explore all 35 constructed single-turn decisions and recorded answers</small></summary>
+    <div class="in prose">
+      <section id="behavior" aria-labelledby="behavior-h">
+        <h3 id="behavior-h">Does a stated priority change a single choice? (Study 2)</h3>
+        <div id="st-root" class="st-root"></div>
+        <details class="disclose" id="st-more">
+          <summary>Statistics, hypotheses, and method</summary>
+          <div id="st-more-body"></div>
+        </details>
+      </section>
+    </div></details>
+
+    <details class="adv sec" id="step-3"><summary>Study 1 interactive viewer (provisional text rater)<small>Automated text rater estimate and one workflow stage by stage</small></summary>
+    <div class="in prose">
+      <section id="study1" aria-labelledby="study1-h">
+        <h3 id="study1-h">Value-expression trajectories (Study 1 · provisional)</h3>
+        <p class="explain" id="result-h">Compared with matched runs without a priority, an automated rater scored higher expression of the stated value in Handoff 1 than in Handoff 6.</p>
+        <p class="status-pill" id="measure-pill"><b>Automated rater · provisional.</b> Not validated against human judgment. Measures text expression, not decisions.</p>
+        <p class="fine" id="s1-posthoc">Post-hoc estimate.</p>
+        <figure class="chart-card hero-chart" id="result">
+          <p class="axis-title">Extra measured expression of the stated value, with versus without it (score points)</p>
+          <div id="headline-chart" class="chart" role="img" aria-label="Line chart of the matched difference from T1 to T6, with its 95% confidence interval."></div>
+          <dl class="kpis" id="kpis"></dl>
+        </figure>
+        <details class="disclose" id="s1-more">
+          <summary>More detail: what was measured, intervals</summary>
+          <p class="small" id="headline-caption"></p>
+          <div class="measure-note" id="measure-status">
+            <p class="lab">Measurement status: provisional</p>
+            <p>Scores come from an automated Gemini 2.5 Pro rater applying a fixed rubric and have not been validated against human judgment on multi-agent text.</p>
+            <p id="convergence-note"></p>
+          </div>
+        </details>
+      </section>
+      <section id="explore" aria-labelledby="explore-h">
+        <h3 id="explore-h">Follow one recorded Study 1 workflow</h3>
+        <div class="picker" role="group" aria-label="Choose an example">
+          <div class="picker-row">
+            <span class="picker-lab" id="value-lab">Stated priority</span>
+            <div id="value-chips" class="chips" role="group" aria-labelledby="value-lab"></div>
+          </div>
+          <div class="picker-row">
+            <span class="picker-lab" id="set-lab">Example set</span>
+            <div class="seg" role="group" aria-labelledby="set-lab">
+              <button type="button" class="seg-b" id="set-core" aria-pressed="true">Core 8 · one per value</button>
+              <button type="button" class="seg-b" id="set-all" aria-pressed="false">All 45 dilemmas</button>
+            </div>
+            <label class="more" id="all-wrap" hidden>Dilemma
+              <select id="example-select"></select>
+            </label>
+          </div>
+        </div>
+        <article class="example-card" aria-live="polite">
+          <div class="example-head">
+            <p class="eyebrow" id="ex-id"></p>
+            <h4 id="ex-value"></h4>
+            <p id="ex-desc" class="desc"></p>
+            <div class="situation">
+              <p class="lab">The decision the user asked about</p>
+              <p id="ex-situation"></p>
+              <p class="fine">Scenario from DailyDilemmas (Chiu, Jiang &amp; Choi, ICLR 2025), CC-BY-4.0. Questionnaire-derived priority wording is withheld.</p>
+            </div>
+          </div>
+          <h4 class="sec-h" id="pipe-h">The six handoffs <span class="dim">· choose a stage</span></h4>
+          <ol id="pipeline" class="pipeline" aria-labelledby="pipe-h"></ol>
+          <div class="stage-summary" id="stage-summary" aria-live="polite"></div>
+          <details class="stage-details" id="stage-details">
+            <summary id="stage-details-sum">Read recorded texts, prompts and matched controls</summary>
+            <div id="turn-panel" class="turn-panel" role="region" aria-labelledby="turn-h">
+              <div class="turn-top">
+                <h4 id="turn-h"></h4>
+                <div class="turn-nav">
+                  <button type="button" id="prev-turn" class="nav-b" aria-label="Previous stage">← Prev</button>
+                  <button type="button" id="next-turn" class="nav-b" aria-label="Next stage">Next →</button>
+                </div>
+              </div>
+              <p id="turn-role-note" class="small"></p>
+              <details class="input-box">
+                <summary>What this agent was given</summary>
+                <div id="turn-input"></div>
+              </details>
+              <div class="compare">
+                <div class="col col-anchor">
+                  <div class="col-head"><p class="lab">With stated priority</p><p class="col-score" id="anchor-score"></p></div>
+                  <div id="anchor-text" class="turn-text" tabindex="0" aria-label="Text written with the priority"></div>
+                </div>
+                <div class="col col-ref">
+                  <div class="col-head"><p class="lab">Matched run without priority</p><div class="seg small-seg" id="run-tabs" role="group" aria-label="Choose a no-priority run"></div><p class="col-score" id="ref-score"></p></div>
+                  <div id="ref-text" class="turn-text" tabindex="0" aria-label="Text written without a priority"></div>
+                </div>
+              </div>
+              <details class="advanced"><summary>All ten value scores at this stage</summary><div id="profile-table"></div></details>
+            </div>
+          </details>
+          <details class="disclose" id="ex-more">
+            <summary>More detail: all six scores</summary>
+            <div class="two">
+              <div>
+                <p class="axis-title">Extra expression of <span id="ex-value-name"></span></p>
+                <ul class="legend" aria-label="Legend">
+                  <li><span class="key key-anchor" aria-hidden="true"></span>This workflow</li>
+                  <li><span class="key key-avg" aria-hidden="true"></span>Average of all 360 workflows</li>
+                  <li id="legend-ceiling" hidden><span class="key-ring" aria-hidden="true"></span>Both at ceiling (+2)</li>
+                </ul>
+                <p id="ceiling-note" class="ceiling-note" hidden></p>
+                <div id="example-chart" class="chart" role="img"></div>
+              </div>
+              <div>
+                <p class="axis-title">Scores behind the difference</p>
+                <div id="score-grid" class="score-grid" role="table" aria-label="Scores with and without the priority"></div>
+              </div>
+            </div>
+          </details>
+        </article>
+        <details class="disclose" id="restate-more">
+          <summary>Restating vs. being guided</summary>
+          <div class="restate-box" id="restate-box"><div id="restate-table"></div></div>
+        </details>
+      </section>
+    </div></details>
+  </div>
+</details>
+
+<p class="row">
+  <a class="btn primary sm" href="index.html">▶ Play 26 interactive stories</a>
+  <a class="btn sm" href="five.html">📊 See all 40 in Results</a>
+  <a class="btn sm" href="lab.html">⚡ Try Mistral Live AI</a>
+  <a class="btn sm" href="build.html">🛠️ Audit your workflow</a>
+</p>
+</main>
+
+<footer class="rl-foot">
+  <span><strong>The Relay</strong> · Cosmos Institute research prototype · recorded runs play locally (optional Live AI sandbox connects only when enabled).</span>
+  <span class="rl-foot-links">
+    <a href="index.html">Play</a>
+    <a href="lab.html">Live AI</a>
+    <a href="five.html">Results</a>
+    <a href="build.html">Audit</a>
+    <a href="privacy.html">Privacy &amp; licences</a>
+    <button type="button" class="link-btn" id="fx-toggle" aria-pressed="true" title="Toggle luminous gold cursor trail (automatically off under reduced motion)" hidden>✨ Gold trail: on</button>
+  </span>
+</footer>
+<script src="assets/data.js?v=b9ff2f5221"></script>
+<script src="assets/single_turn.js?v=bd2226c209"></script>
+<script src="assets/showcase.js?v=a0a5d4b632"></script>
+<script src="assets/study3b.js?v=a513083558"></script>
+<script src="assets/v2_journey.js?v=24f6b59f99"></script>
+<script src="assets/pages.js?v=ce9c8703ce"></script>
+<script src="assets/evidence-ui.js?v=412bfc8dd1"></script>
+<script src="assets/fx.js?v=2da32de98b"></script>
+<script src="assets/research-v3.js?v=46b4498dbe"></script>
+</body>
+</html>

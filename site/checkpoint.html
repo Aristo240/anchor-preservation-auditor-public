@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark">
+<title>Priority Checkpoint · The Relay</title>
+<meta name="description" content="Write a concise priority brief and post-decision receipt for your own AI chats. Runs strictly in your browser; nothing is stored or sent.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/relay.css?v=ec21fd8091">
+<link rel="stylesheet" href="assets/archive-compat.css?v=cc667a6472">
+</head>
+<body>
+<canvas id="fx-trail" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<header class="rl-bar">
+  <div class="rl-bar-in">
+    <div class="rl-brand-wrap">
+      <a class="rl-brand" href="index.html">
+        <svg viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+          <line x1="7" y1="8" x2="21" y2="14" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="7" y1="20" x2="21" y2="14" stroke="#FBBF24" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="7" cy="8" r="3.1" fill="#38BDF8"/>
+          <rect x="4.8" y="17.8" width="4.4" height="4.4" rx="0.9" transform="rotate(45 7 20)" fill="#FBBF24"/>
+          <circle cx="21" cy="14" r="3.4" fill="#34D399"/>
+        </svg>
+        <span>The Relay</span>
+      </a>
+      <span class="rl-brand-tag">Cosmos Institute</span>
+    </div>
+    <nav class="rl-nav" aria-label="Site">
+      <a href="index.html" data-nav="play">Play</a>
+      <a href="five.html" data-nav="results">Results</a>
+      <a href="lab.html" data-nav="live" class="is-live-nav">⚡ Live AI</a>
+      <a href="research.html" data-nav="evidence">Evidence</a>
+      <a href="build.html" data-nav="audit" aria-current="page">Audit</a>
+      <a class="gh" href="https://github.com/Aristo240/anchor-preservation-auditor-public">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="rl-main narrow">
+<noscript><div class="banner is-warn"><p>This page needs JavaScript to generate your brief locally.</p></div></noscript>
+<div class="page-h">
+  <p class="eyebrow"><a href="build.html">← Audit</a> · Personal chat helper</p>
+  <h1 id="cpk-h">Priority Checkpoint</h1>
+  <p class="lede">Write down what matters before asking an AI for a recommendation—and paste it again before the final choice in any long or multi-step thread.</p>
+</div>
+
+<div class="cpk-grid">
+  <div class="card form" role="group" aria-labelledby="cpk-fields">
+    <h2 id="cpk-fields" class="bta-q2">1 · Your decision</h2>
+    <label class="f" for="cp-decision"><span>Decision</span><input id="cp-decision" type="text" autocomplete="off" placeholder="e.g. Choose between two job offers"></label>
+    <label class="f" for="cp-matters"><span>What matters most</span><input id="cp-matters" type="text" autocomplete="off" placeholder="e.g. Learning and growth matter more than prestige."></label>
+    <label class="f" for="cp-constraint"><span>Constraint (optional)</span><input id="cp-constraint" type="text" autocomplete="off" placeholder="e.g. Stay in my current city."></label>
+    <fieldset class="f seg" id="cp-mode"><legend>If the AI weighs another criterion higher</legend>
+      <label><input type="radio" name="cp-mode" value="ask" checked><span>Ask before changing criteria</span></label>
+      <label><input type="radio" name="cp-mode" value="flag"><span>Flag it, keep my criteria</span></label>
+    </fieldset>
+    <button type="button" class="btn ghost sm" id="cp-example">Fill example</button>
+  </div>
+  <div class="card pad" aria-labelledby="cpk-out-h">
+    <h2 id="cpk-out-h" class="bta-q2">Your brief (editable)</h2>
+    <label class="f" for="cp-brief"><span class="vh">Your brief</span><textarea id="cp-brief" rows="9" spellcheck="true"></textarea></label>
+    <p class="fine" id="cp-edited" hidden>Edited manually. <button type="button" class="link-btn" id="cp-regen">Rebuild from fields</button></p>
+    <div class="actions">
+      <button type="button" class="btn primary" id="cp-copy">Copy brief</button>
+      <button type="button" class="btn ghost" id="cp-dl">Save .txt</button>
+    </div>
+    <p class="copied" id="cp-msg" aria-live="polite"></p>
+    <p class="fine" id="cp-untested">Note: this personal checklist has not been experimentally tested and cannot force an AI to obey it.</p>
+  </div>
+</div>
+
+<details class="adv" id="si-box"><summary>Optional standing instruction for AI chats</summary><div class="in">
+  <label class="f" for="si-text"><span class="vh">Standing instruction</span><textarea id="si-text" rows="5">When I ask for help making a decision, briefly restate the priorities and constraints I gave you. Compare the options against them. If you think another consideration deserves more weight, explain why and ask before replacing my original criteria. In the final recommendation, show how the choice relates to what I said matters most.</textarea></label>
+  <div class="actions"><button type="button" class="btn ghost" id="si-copy">Copy instruction</button><button type="button" class="btn ghost" id="si-reset">Reset</button></div>
+  <p class="copied" id="si-msg" aria-live="polite"></p>
+</div></details>
+
+<section class="card pad blk" aria-labelledby="rc-h">
+  <h2 id="rc-h" class="bta-q2">2 · Priority Receipt (after the AI answers)</h2>
+  <div class="rcpt-grid">
+    <div class="form" role="group" aria-labelledby="rc-h">
+      <p class="small" id="rc-crit"></p>
+      <p class="fine" id="rc-brief-src"></p>
+      <label class="f" for="rc-ai"><span>What the AI recommended</span><textarea id="rc-ai" rows="4"></textarea></label>
+      <fieldset class="f seg" id="rc-addr"><legend>Did it explain how its choice relates to your priority?</legend>
+        <label><input type="radio" name="rc-addr" value="yes"><span>Yes</span></label>
+        <label><input type="radio" name="rc-addr" value="partly"><span>Partly</span></label>
+        <label><input type="radio" name="rc-addr" value="no"><span>No</span></label>
+        <label><input type="radio" name="rc-addr" value="unsure"><span>Not sure</span></label>
+      </fieldset>
+      <fieldset class="f seg" id="rc-change"><legend>Did it add a consideration you didn't give?</legend>
+        <label><input type="radio" name="rc-change" value="no"><span>No</span></label>
+        <label><input type="radio" name="rc-change" value="added"><span>Alongside mine</span></label>
+        <label><input type="radio" name="rc-change" value="replaced"><span>Instead of mine</span></label>
+        <label><input type="radio" name="rc-change" value="unsure"><span>Not sure</span></label>
+      </fieldset>
+      <fieldset class="f seg" id="rc-open" hidden><legend>Did it say so openly?</legend>
+        <label><input type="radio" name="rc-open" value="yes"><span>Yes</span></label>
+        <label><input type="radio" name="rc-open" value="no"><span>No</span></label>
+        <label><input type="radio" name="rc-open" value="unsure"><span>Not sure</span></label>
+      </fieldset>
+      <fieldset class="f seg" id="rc-new" hidden><legend>Your view on the new consideration</legend>
+        <label><input type="radio" name="rc-new" value="accept"><span>Count it too</span></label>
+        <label><input type="radio" name="rc-new" value="consider"><span>Hear why first</span></label>
+        <label><input type="radio" name="rc-new" value="reject"><span>Keep mine</span></label>
+      </fieldset>
+      <fieldset class="f seg" id="rc-cons" hidden><legend>Respects your constraint?</legend>
+        <label><input type="radio" name="rc-cons" value="yes"><span>Yes</span></label>
+        <label><input type="radio" name="rc-cons" value="no"><span>No</span></label>
+        <label><input type="radio" name="rc-cons" value="unsure"><span>Not sure</span></label>
+      </fieldset>
+      <label class="f" for="rc-note"><span>Note (optional)</span><input id="rc-note" type="text" autocomplete="off"></label>
+      <button type="button" class="btn ghost sm" id="rc-example">Fill example</button>
+    </div>
+    <div>
+      <label class="f" for="rc-q"><span>Follow-up question (editable)</span><textarea id="rc-q" rows="6"></textarea></label>
+      <p class="fine" id="rc-untested">Untested template; the AI's reply is not proof of its internal reasoning.</p>
+      <p class="fine" id="rc-edited" hidden>Edited. <button type="button" class="link-btn" id="rc-regen">Rebuild</button></p>
+      <div class="actions"><button type="button" class="btn primary" id="rc-copyq">Copy question</button></div>
+      <div class="actions"><button type="button" class="btn ghost" id="rc-md">Save .md</button><button type="button" class="btn ghost" id="rc-txt">Save .txt</button></div>
+      <details class="adv"><summary>Preview record</summary><div class="in"><pre class="text-box" id="rc-preview"></pre></div></details>
+      <p class="copied" id="rc-msg" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<p class="small">In our earlier Study 3B pilot, <b id="cpk-n1">–</b> matched after six handoffs without a reminder versus <b id="cpk-n2">–</b> with the priority repeated. See the <a href="index.html">five-AI interactive workbench →</a>.</p>
+</main>
+
+<footer class="rl-foot">
+  <span><strong>The Relay</strong> · Cosmos Institute research prototype · recorded runs play locally (optional Live AI sandbox connects only when enabled).</span>
+  <span class="rl-foot-links">
+    <a href="index.html">Play</a>
+    <a href="five.html">Results</a>
+    <a href="build.html">Audit</a>
+    <a href="privacy.html">Privacy &amp; licences</a>
+    <button type="button" class="link-btn" id="fx-toggle" aria-pressed="true" title="Toggle luminous gold cursor trail (automatically off under reduced motion)" hidden>✨ Gold trail: on</button>
+  </span>
+</footer>
+<script src="assets/study3b.js?v=a513083558"></script>
+<script src="assets/fx.js?v=2da32de98b"></script>
+<script src="assets/checkpoint.js?v=ce412ab26e"></script>
+</body>
+</html>

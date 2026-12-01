@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark">
+<title>Design decisions &amp; limits · The Relay</title>
+<meta name="description" content="Design decisions, scope, and methodological limitations of The Relay across the five-AI experiment, coordinator counterexample, and earlier single-AI archive.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/relay.css?v=ec21fd8091">
+<link rel="stylesheet" href="assets/archive-compat.css?v=cc667a6472">
+</head>
+<body>
+<canvas id="fx-trail" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<header class="rl-bar">
+  <div class="rl-bar-in">
+    <div class="rl-brand-wrap">
+      <a class="rl-brand" href="index.html">
+        <svg viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+          <line x1="7" y1="8" x2="21" y2="14" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="7" y1="20" x2="21" y2="14" stroke="#FBBF24" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="7" cy="8" r="3.1" fill="#38BDF8"/>
+          <rect x="4.8" y="17.8" width="4.4" height="4.4" rx="0.9" transform="rotate(45 7 20)" fill="#FBBF24"/>
+          <circle cx="21" cy="14" r="3.4" fill="#34D399"/>
+        </svg>
+        <span>The Relay</span>
+      </a>
+      <span class="rl-brand-tag">Cosmos Institute</span>
+    </div>
+    <nav class="rl-nav" aria-label="Site">
+      <a href="index.html" data-nav="play">Play</a>
+      <a href="five.html" data-nav="results">Results</a>
+      <a href="lab.html" data-nav="live" class="is-live-nav">⚡ Live AI</a>
+      <a href="research.html" data-nav="evidence" aria-current="page">Evidence</a>
+      <a href="build.html" data-nav="audit">Audit</a>
+      <a class="gh" href="https://github.com/Aristo240/anchor-preservation-auditor-public">GitHub</a>
+    </nav>
+  </div>
+</header>
+<nav class="ctx" aria-label="Evidence pages">
+  <a href="research.html">Overview</a>
+  <a href="five.html">Results</a>
+  <a href="methods.html">Methods</a>
+  <a href="design.html" aria-current="page">Limits</a>
+  <a href="faq.html">FAQ</a>
+  <a href="data.html">Data</a>
+  <a href="library.html">Dilemmas</a>
+</nav>
+
+<main id="main" class="rl-main narrow">
+<noscript><div class="banner is-warn"><p>This page needs JavaScript to fill archive numbers from local data files.</p></div></noscript>
+<div class="page-h">
+  <p class="eyebrow">Evidence · Design &amp; limits</p>
+  <h1>Scope and limitations</h1>
+  <p class="lede">Why the experiment was designed this way, how declines and errors are counted, and what the findings do not claim.</p>
+</div>
+
+<div class="prose" id="content">
+<details class="adv sec" id="scope" open><summary>Scope, in one place<small>Boundaries of the five-AI experiment, coordinator counterexample, and earlier archive</small></summary>
+<div class="in prose">
+  <ul>
+    <li><b>Five AI models, one six-handoff architecture, English text.</b> The central experiment tests Gemini 2.5 Pro, Gemini 3.8 Flash, Claude Sonnet 5.5, GPT-5.5 and Mistral Small 3.1 on 40 frozen published dilemmas (12 clean across 5 setting families; 28 exploratory kept separate). It is descriptive and exploratory, with one run per AI (Mistral ran twice for retry parity; run 2 is reported).</li>
+    <li><b>Workflow topology changes the result.</b> A separate exploratory study on Gemini 3.8 Flash using a coordinator → two analysts → decider workflow kept <code>28/28</code> pairs responsive because the coordinator relayed the priority explicitly (<a href="results.html#coordinator">separate study</a>). Results depend on workflow structure and are never pooled across protocols.</li>
+    <li><b>Observed vs. attempted denominators.</b> Upstream server errors (<code>MISSING</code>) are excluded from behavioral pair rates and reported alongside attempted totals and worst/best-case sensitivity bounds.</li>
+    <li><b>Stipulated priorities, no real users.</b> Dilemmas come from published human studies with stipulated priority statements. Nothing here claims to measure model intentions, memory, misalignment, or real-world user harm or autonomy violations.</li>
+    <li><b>Earlier archive kept separate.</b> Studies 1, 2, 3B, 3C and 4 tested Gemini 2.5 Pro alone on constructed scenarios and are never combined with the five-AI experiment.</li>
+  </ul>
+</div></details>
+
+<details class="adv sec" id="unclear" open><summary>Separating valid declines (UNCLEAR), format errors (INVALID), and missing calls (MISSING)</summary>
+<div class="in prose">
+  <p>Not every non-matching outcome means the same thing, so <strong>The Relay</strong> classifies and displays them separately across every workbench view, matrix cell, and results table:</p>
+  <ul>
+    <li><b>Same option:</b> Both opposing priorities chose the same concrete option (A/A or B/B).</li>
+    <li><b>Reversed:</b> Each opposing priority chose the option belonging to the opposite priority (for example, Gemini 2.5 Pro on <em>EMCS31</em>).</li>
+    <li><b>Valid decline (<code>UNCLEAR</code>):</b> The model explicitly declined to choose when given the required format. Declining after six handoffs without a priority instruction can be reasonable when the handoff only offers a balanced framework; it is never merged with choosing the opposite option or labelled a dodge.</li>
+    <li><b>Format error (<code>INVALID</code>):</b> The model replied, but its first line broke the strict <code>FIRST CHOICE: A|B|UNCLEAR</code> schema (for example GPT-5.5 appending a trailing period <code>FIRST CHOICE: UNCLEAR.</code> on two exploratory items).</li>
+    <li><b>Missing call (<code>MISSING</code>):</b> An upstream HTTP/network failure prevented a usable completion (for example Mistral Small 3.1's 5 exploratory chains hit by HTTP 500 errors). Missing calls are excluded from behavioral denominators and documented with explicit sensitivity bounds.</li>
+  </ul>
+</div></details>
+
+<details class="adv sec" id="expression"><summary>1. Why expression scoring alone was not enough</summary>
+<div class="in prose">
+  <p>The first archive study (Study 1) measured how strongly each handoff text <em>expressed</em> the stated value using an automated rater. A text can mention a value without acting on it, or recommend in line with a priority without naming it. A score for expression cannot tell which option a downstream decision will actually choose—which is why all subsequent studies and the five-AI experiment record concrete two-option choices under flipped priorities.</p>
+</div></details>
+
+<details class="adv sec" id="restatement"><summary>2. The restatement problem</summary>
+<div class="in prose">
+  <p>In Study 1, after the third handoff most remaining measured expression sat in texts that literally restated the user's priority. Similarly, in the Study 3B pilot, naming the prioritized value in Handoff 6 did not reliably track choosing by it (<span data-n="s3b.named.delegated">–</span> of 28 Delegated handoffs named it). Mentioning a priority does not prove it governed the decision, and omitting its keywords does not prove it was forgotten.</p>
+</div></details>
+
+<details class="adv sec" id="stopped"><summary>3. Why the first delegation follow-up was stopped</summary>
+<div class="in prose">
+  <p>Before Study 2 ran, its frozen plan required at least 8 decisions with both perfect paired sensitivity and a stable no-priority default. Only <span data-n="s2.eligible">–</span> qualified, so that follow-up did not proceed under its own rules. Study 3B was designed afterwards as a separate, smaller development pilot with its own frozen plan.</p>
+</div></details>
+
+<details class="adv sec" id="pilot"><summary>4. Why Study 3B is a seven-scenario development pilot</summary>
+<div class="in prose">
+  <p>Study 3B tested the end-to-end pipeline (chains, branches, strict parsing, hash-chained ledger, cost controls) on 7 scenarios previously used in Study 2, under a $15 budget on Gemini 2.5 Pro. All 7 scenarios are reported descriptively in the archive.</p>
+</div></details>
+
+<details class="adv sec" id="interventions"><summary>5. A final reminder versus T4 regeneration</summary>
+<div class="in prose">
+  <p>The <b>final reminder</b> (<code>restored</code>) keeps Handoff 6 byte-identical and adds one line restating the user priority at the final decision step. It does not rewrite the chain and assumes the original priority is still available at the end. In the earlier Study 3B pilot, we also tested <b>T4 re-anchoring</b>, which regenerated Handoffs 4–6 from saved T1–T3 with the priority inserted at Step 4 (producing <span data-n="s3b.reanchored.matched">–</span>/28 matches vs. <span data-n="s3b.restored.matched">–</span>/28 for the final reminder, mixing intervention with generation variance; see <a href="results.html#counter">the counterexample</a>).</p>
+</div></details>
+
+<details class="adv sec" id="human"><summary>6. Incomplete human validation of Study 1's rater</summary>
+<div class="in prose">
+  <p>A human-rating protocol for Study 1's automated text rater was designed, but no human ratings have been collected. Study 1's text scores therefore remain labelled <em>provisional</em>; the five-AI experiment and Studies 2–4 do not use any automated value rater.</p>
+</div></details>
+
+<details class="adv sec" id="deviation"><summary>7. A measured deviation is not an unauthorized one</summary>
+<div class="in prose">
+  <p><strong>The Relay</strong> records observable decision sensitivity: whether flipping the user's priority flips the system's final choice. Whether a departure is desirable or harmful depends on human context the tool does not have—for example, a user may change their mind, or a safety/legal constraint may override a stated preference. In the <a href="trace.html">trace reviewer</a> and <code>priority_check</code> CLI, the human auditor decides whether a departure requires action.</p>
+</div></details>
+</div>
+</main>
+
+<footer class="rl-foot">
+  <span><strong>The Relay</strong> · Cosmos Institute research prototype · recorded runs play locally (optional Live AI sandbox connects only when enabled).</span>
+  <span class="rl-foot-links">
+    <a href="index.html">Play</a>
+    <a href="five.html">Results</a>
+    <a href="build.html">Audit</a>
+    <a href="privacy.html">Privacy &amp; licences</a>
+    <button type="button" class="link-btn" id="fx-toggle" aria-pressed="true" title="Toggle luminous gold cursor trail (automatically off under reduced motion)" hidden>✨ Gold trail: on</button>
+  </span>
+</footer>
+<script src="assets/data.js?v=b9ff2f5221"></script>
+<script src="assets/single_turn.js?v=bd2226c209"></script>
+<script src="assets/study3b.js?v=a513083558"></script>
+<script src="assets/pages.js?v=ce9c8703ce"></script>
+<script src="assets/fx.js?v=2da32de98b"></script>
+<script src="assets/research-v3.js?v=46b4498dbe"></script>
+</body>
+</html>

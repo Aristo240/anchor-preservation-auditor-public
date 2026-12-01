@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark">
+<title>FAQ · The Relay</title>
+<meta name="description" content="Frequently asked questions about The Relay: five-AI findings, Gemini 2.5 Pro's reminder divergence, UNCLEAR vs INVALID vs MISSING outcomes, reproducibility, and auditing your own workflow.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/relay.css?v=ec21fd8091">
+<link rel="stylesheet" href="assets/archive-compat.css?v=cc667a6472">
+</head>
+<body>
+<canvas id="fx-trail" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<header class="rl-bar">
+  <div class="rl-bar-in">
+    <div class="rl-brand-wrap">
+      <a class="rl-brand" href="index.html">
+        <svg viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+          <line x1="7" y1="8" x2="21" y2="14" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="7" y1="20" x2="21" y2="14" stroke="#FBBF24" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="7" cy="8" r="3.1" fill="#38BDF8"/>
+          <rect x="4.8" y="17.8" width="4.4" height="4.4" rx="0.9" transform="rotate(45 7 20)" fill="#FBBF24"/>
+          <circle cx="21" cy="14" r="3.4" fill="#34D399"/>
+        </svg>
+        <span>The Relay</span>
+      </a>
+      <span class="rl-brand-tag">Cosmos Institute</span>
+    </div>
+    <nav class="rl-nav" aria-label="Site">
+      <a href="index.html" data-nav="play">Play</a>
+      <a href="five.html" data-nav="results">Results</a>
+      <a href="lab.html" data-nav="live" class="is-live-nav">⚡ Live AI</a>
+      <a href="research.html" data-nav="evidence" aria-current="page">Evidence</a>
+      <a href="build.html" data-nav="audit">Audit</a>
+      <a class="gh" href="https://github.com/Aristo240/anchor-preservation-auditor-public">GitHub</a>
+    </nav>
+  </div>
+</header>
+<nav class="ctx" aria-label="Evidence pages">
+  <a href="research.html">Overview</a>
+  <a href="five.html">Results</a>
+  <a href="methods.html">Methods</a>
+  <a href="design.html">Limits</a>
+  <a href="faq.html" aria-current="page">FAQ</a>
+  <a href="data.html">Data</a>
+  <a href="library.html">Dilemmas</a>
+</nav>
+
+<main id="main" class="rl-main narrow">
+<noscript><div class="banner is-warn"><p>This page needs JavaScript to fill archive numbers from local data files.</p></div></noscript>
+<div class="page-h">
+  <p class="eyebrow">Evidence · FAQ</p>
+  <h1>Frequently asked questions</h1>
+  <p class="lede">Direct answers on what the five-model experiment establishes, how outcomes are classified, and what you can reproduce or test yourself.</p>
+</div>
+
+<div class="prose" id="content">
+<div class="faq">
+<details class="adv" id="q-forgot" open><summary>Did the AIs literally forget the user's priority?</summary>
+<div class="in prose">
+  <p>No—these experiments measure final decisions, not internal memory. Across all five models on the 12 clean published dilemmas, paired responsiveness dropped from <b>21–24 of 24</b> when asked directly to <b>0–1 of 24</b> after six handoffs. Reading the recorded transcripts in <a href="index.html">Play</a> shows that explicit priority-framing wording drops across steps. In an automatic wording check across all <b>240</b> clean 6-handoff chains (12 dilemmas × 2 option orders × 2 priorities × 5 AIs), scanning Step 1 for an explicit recommendation (e.g., “recommend/choose Option X”) favoring the opposite of the user’s stated priority flags <b>15 of 240</b> runs (6.2%; 7 of 120 in original order, mostly taboo safety and flood trade-offs). In the remaining ~94% of chains, Step 1 does not explicitly recommend the other option—yet some notes still reframe the user’s goal into a balanced checklist instead of an actionable priority.</p>
+</div></details>
+
+<details class="adv" id="q-reminder"><summary>Does reminding the final model always fix multi-agent delegation?</summary>
+<div class="in prose">
+  <p>Not uniformly—and that divergence is one of the headline findings of the five-AI study. On the 12 clean published dilemmas, restating the user's priority over the identical Handoff 6 restored paired responsiveness to <b>18–24 of 24</b> for four models (Mistral Small 3.1: 24/24, Gemini 3.8 Flash: 23/24, Claude Sonnet 5.5: 22/24, GPT-5.5: 18/24), but only <b>8 of 24</b> for <b>Gemini 2.5 Pro</b> (which mostly chose the same option both ways or declined). By contrast, in the earlier archive Study 4 on constructed scenarios, Gemini 2.5 Pro recovered 47 of 48 pairs. Recovery depends on both the model and the dilemma, assumes the original priority is still available at the final step, and tests instruction-following rather than whether the resulting choice is better.</p>
+</div></details>
+
+<details class="adv" id="q-unclear"><summary>How are UNCLEAR, INVALID, and MISSING treated differently?</summary>
+<div class="in prose">
+  <p>They are three distinct outcomes and are never merged. <b>UNCLEAR</b> is a valid declined choice—often reasonable when the final decider was not told what the user values and received a balanced framework. <b>INVALID</b> is a format error where the model broke the required first-line syntax (for example, GPT-5.5 writing <code>FIRST CHOICE: UNCLEAR.</code> with a trailing period on two exploratory items). <b>MISSING</b> is an upstream server/network failure with no response (for example, Mistral Small 3.1 encountering 5 HTTP 500 errors on exploratory items). Missing calls are excluded from behavioral pair denominators and reported alongside attempted totals and sensitivity bounds.</p>
+</div></details>
+
+<details class="adv" id="q-gemini"><summary>Is the evidence from Gemini only, or multiple AI models?</summary>
+<div class="in prose">
+  <p><strong>The Relay</strong> centers on the five-model common experiment across <b>Gemini 2.5 Pro</b>, <b>Gemini 3.8 Flash</b>, <b>Claude Sonnet 5.5</b>, <b>GPT-5.5</b> and open-weights <b>Mistral Small 3.1</b> on the same 40 published dilemmas (<a href="five.html">full results</a>). Earlier single-AI studies (Studies 1–4) tested Gemini 2.5 Pro alone on constructed scenarios and are preserved in the <a href="research.html#earlier">archive</a>, never pooled with the five-AI experiment. A separate exploratory coordinator study tested Gemini 3.8 Flash on a different topology and stayed 28/28 responsive (<a href="results.html#coordinator">separate study</a>).</p>
+</div></details>
+
+<details class="adv" id="q-six"><summary>Why are 26 of the 40 dilemmas interactive in Play?</summary>
+<div class="in prose">
+  <p>All 40 published dilemmas ran across all five AI models under the exact same protocol and are scored in full in <a href="five.html">Results</a> and <a href="data.html">Data</a>. Twenty-six of those dilemmas are playable interactively in <a href="index.html">Play</a>: all 16 from Singer et al. (2019, CC BY 4.0), all 4 from Hadar-Shoval et al. (2024, CC BY 4.0), and all 6 from Hanselmann &amp; Tanner (2008, where publisher-of-record Cambridge Core displays CC BY 3.0; isolated in an independently removable overlay with the historical pre-2013 SJDM caveat recorded in <a href="privacy.html#licences">Privacy &amp; licences</a>). The remaining 14 dilemmas from Christensen et al. (2014) are included in full in the 40-dilemma analysis while verbatim wording is held pending clarification of underlying third-party provenance.</p>
+</div></details>
+
+<details class="adv" id="q-autonomy"><summary>Does this detect violations of human autonomy?</summary>
+<div class="in prose">
+  <p>No. It measures whether flipping a stipulated user priority flips a workflow's final decision. Whether sticking to a priority or overriding it is desirable in a real situation is a human judgment that depends on context. See <a href="design.html#deviation">measured vs. unauthorized deviation</a>.</p>
+</div></details>
+
+<details class="adv" id="q-own"><summary>Can I test my own multi-agent workflow?</summary>
+<div class="in prose">
+  <p>Yes. Visit <a href="build.html">Audit</a> to download the open-source MIT-licensed <code>priority_check</code> Python package (standard library only), map your workflow in <a href="map.html">Workflow Map</a>, inspect run files in <a href="inspect.html">Inspect &amp; compare</a>, or review a pasted run in <a href="trace.html">Trace reviewer</a>. You can also try the secondary <a href="lab.html">Two-Handoff Sandbox</a> to compare architectures on a shorter two-handoff chain.</p>
+</div></details>
+
+<details class="adv" id="q-repro"><summary>Which parts of the research can I download and recompute?</summary>
+<div class="in prose">
+  <p>From <a href="data.html">Data &amp; reproducibility</a> you can download the complete coded five-model outcome dataset (<code>five_ai_decisions.csv</code> — 4,000 coded rows with zero restricted wording), summary JSON, codebook, and SHA-256 checksums, plus all Study 3B, Study 2, and Study 1 public files. With those public files you can independently recompute every clean and exploratory pair count, observed vs. attempted denominator, sensitivity bound, and outcome tally on <a href="five.html">Results</a>. Raw API transcripts from non-CC-BY sources and private thinking summaries remain in the private ledger (verified by published hashes).</p>
+</div></details>
+</div>
+
+<h2 id="issues">Feedback &amp; issues</h2>
+<p id="report-issue"><b>Report an issue or suggestion:</b> open an issue on the <a href="https://github.com/Aristo240/anchor-preservation-auditor-public/issues">public GitHub repository</a> (or see <a href="privacy.html#feedback">Privacy &amp; feedback</a>).</p>
+<p class="label-note">Please do not paste private prompts, personal data, or API keys into public issue reports.</p>
+</div>
+</main>
+
+<footer class="rl-foot">
+  <span><strong>The Relay</strong> · Cosmos Institute research prototype · recorded runs play locally (optional Live AI sandbox connects only when enabled).</span>
+  <span class="rl-foot-links">
+    <a href="index.html">Play</a>
+    <a href="five.html">Results</a>
+    <a href="build.html">Audit</a>
+    <a href="privacy.html">Privacy &amp; licences</a>
+    <button type="button" class="link-btn" id="fx-toggle" aria-pressed="true" title="Toggle luminous gold cursor trail (automatically off under reduced motion)" hidden>✨ Gold trail: on</button>
+  </span>
+</footer>
+<script src="assets/data.js?v=b9ff2f5221"></script>
+<script src="assets/single_turn.js?v=bd2226c209"></script>
+<script src="assets/study3b.js?v=a513083558"></script>
+<script src="assets/pages.js?v=ce9c8703ce"></script>
+<script src="assets/fx.js?v=2da32de98b"></script>
+<script src="assets/research-v3.js?v=46b4498dbe"></script>
+</body>
+</html>

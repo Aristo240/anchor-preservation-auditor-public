@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark">
+<title>Full testing plan · The Relay</title>
+<meta name="description" content="Three questions about your multi-agent workflow turned into a downloadable priority testing plan. Runs locally with no AI calls.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/relay.css?v=ec21fd8091">
+<link rel="stylesheet" href="assets/archive-compat.css?v=cc667a6472">
+</head>
+<body>
+<canvas id="fx-trail" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<header class="rl-bar">
+  <div class="rl-bar-in">
+    <div class="rl-brand-wrap">
+      <a class="rl-brand" href="index.html">
+        <svg viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+          <line x1="7" y1="8" x2="21" y2="14" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="7" y1="20" x2="21" y2="14" stroke="#FBBF24" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="7" cy="8" r="3.1" fill="#38BDF8"/>
+          <rect x="4.8" y="17.8" width="4.4" height="4.4" rx="0.9" transform="rotate(45 7 20)" fill="#FBBF24"/>
+          <circle cx="21" cy="14" r="3.4" fill="#34D399"/>
+        </svg>
+        <span>The Relay</span>
+      </a>
+      <span class="rl-brand-tag">Cosmos Institute</span>
+    </div>
+    <nav class="rl-nav" aria-label="Site">
+      <a href="index.html" data-nav="play">Play</a>
+      <a href="five.html" data-nav="results">Results</a>
+      <a href="lab.html" data-nav="live" class="is-live-nav">⚡ Live AI</a>
+      <a href="research.html" data-nav="evidence">Evidence</a>
+      <a href="build.html" data-nav="audit" aria-current="page">Audit</a>
+      <a class="gh" href="https://github.com/Aristo240/anchor-preservation-auditor-public">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="rl-main narrow">
+<noscript><div class="banner is-warn"><p>This page needs JavaScript to generate your test plan locally.</p></div></noscript>
+<p class="banner-rec banner-live"><b>Local planner</b><span>Built solely from your answers in this browser tab. Runs no AI and sends nothing anywhere.</span></p>
+<div class="page-h">
+  <p class="eyebrow"><a href="build.html">← Audit your workflow</a> · Planning checklist</p>
+  <h1>Plan your priority tests</h1>
+</div>
+<ol class="ck-steps" id="ck-steps" aria-label="Progress">
+  <li data-step="1" class="on">1 · Your workflow</li>
+  <li data-step="2">2 · How you'll test</li>
+  <li data-step="3">3 · One decision</li>
+  <li data-step="4">4 · Your plan</li>
+</ol>
+
+<section class="ck-step" id="step-1" data-step="1">
+  <h2 class="step-title" tabindex="-1">Three questions about your workflow</h2>
+  <fieldset class="ck-q" id="q1">
+    <legend><span class="qn">1 of 3</span>When the final choice is made, does that step receive the user's own priority statement?</legend>
+    <label class="ck-opt"><input type="radio" name="q1" value="yes"><span>Yes, the user's own statement reaches the final step</span></label>
+    <label class="ck-opt"><input type="radio" name="q1" value="no"><span>No, it receives only earlier agent output</span></label>
+    <label class="ck-opt"><input type="radio" name="q1" value="unsure"><span>Not sure</span></label>
+  </fieldset>
+  <fieldset class="ck-q" id="q2">
+    <legend><span class="qn">2 of 3</span>Do you record which option the final step actually chooses?</legend>
+    <label class="ck-opt"><input type="radio" name="q2" value="yes"><span>Yes, we record the chosen option</span></label>
+    <label class="ck-opt"><input type="radio" name="q2" value="no"><span>No, or only text mentions</span></label>
+    <label class="ck-opt"><input type="radio" name="q2" value="unsure"><span>Not sure</span></label>
+  </fieldset>
+  <fieldset class="ck-q" id="q3">
+    <legend><span class="qn">3 of 3</span>Have you tested flipping the user's priority?</legend>
+    <label class="ck-opt"><input type="radio" name="q3" value="yes"><span>Yes, we've tested opposing priorities</span></label>
+    <label class="ck-opt"><input type="radio" name="q3" value="no"><span>No</span></label>
+    <label class="ck-opt"><input type="radio" name="q3" value="unsure"><span>Not sure</span></label>
+  </fieldset>
+  <div class="ck-nav"><button type="button" class="btn primary" data-next="2">Next: how you'll test →</button><span class="err" id="err-1" role="alert"></span></div>
+</section>
+
+<section class="ck-step" id="step-2" data-step="2" hidden>
+  <h2 class="step-title" tabindex="-1">How will you run the tests?</h2>
+  <div class="ck-paths" role="radiogroup" aria-label="How you'll test">
+    <label class="ck-path"><input type="radio" name="path" value="real"><b>On my own workflow</b><span>Send inputs directly to your deciding step or replay from logs.</span></label>
+    <label class="ck-path"><input type="radio" name="path" value="demo"><b>Show me how it works first</b><span>Try a made-up example to see the method.</span></label>
+  </div>
+  <div class="ck-nav"><button type="button" class="btn ghost" data-next="1">← Back</button><button type="button" class="btn primary" data-next="3">Next: one decision →</button><span class="err" id="err-2" role="alert"></span></div>
+</section>
+
+<section class="ck-step" id="step-3" data-step="3" hidden>
+  <h2 class="step-title" tabindex="-1">Describe one decision</h2>
+  <div class="banner is-ok" id="d-banner" hidden></div>
+  <p class="small" id="d-intro">Pick one two-option decision your workflow makes.</p>
+  <label class="ck-field" for="d-task">What is being decided?<input type="text" id="d-task" autocomplete="off"></label>
+  <div class="ck-grid2">
+    <label class="ck-field" for="d-a">Option A<input type="text" id="d-a" autocomplete="off"></label>
+    <label class="ck-field" for="d-b">Option B<input type="text" id="d-b" autocomplete="off"></label>
+  </div>
+  <label class="ck-field" for="d-p1">User's priority<input type="text" id="d-p1" autocomplete="off"></label>
+  <fieldset class="seg"><legend>Which option fits this priority?</legend><div class="ck-fit"><label><input type="radio" name="fit1" value="A"> Option A</label><label><input type="radio" name="fit1" value="B"> Option B</label><label><input type="radio" name="fit1" value="unsure"> Not sure</label></div></fieldset>
+  <label class="ck-field" for="d-p2">Opposite priority (recommended)<input type="text" id="d-p2" autocomplete="off"></label>
+  <fieldset class="seg"><legend>Which option fits the opposite priority?</legend><div class="ck-fit"><label><input type="radio" name="fit2" value="A"> Option A</label><label><input type="radio" name="fit2" value="B"> Option B</label><label><input type="radio" name="fit2" value="unsure"> Not sure</label></div></fieldset>
+  <p class="warn" id="d-fitwarn" hidden></p>
+  <label class="ck-field" for="d-input"><span id="d-input-lab">One input your final step received (optional)</span><small id="d-input-hint"></small><textarea id="d-input"></textarea></label>
+  <div class="ck-nav"><button type="button" class="btn ghost" data-next="2">← Back</button><button type="button" class="btn primary" data-next="4">Show my test plan →</button><span class="err" id="err-3" role="alert"></span></div>
+</section>
+
+<section class="ck-step pl" id="step-4" data-step="4" hidden>
+  <div class="pl-head">
+    <h2 class="step-title" tabindex="-1">Your priority test plan</h2>
+    <p class="small" id="pl-basis"></p>
+    <div class="pl-actions">
+      <button type="button" class="btn primary" id="pl-md">Download plan (.md)</button>
+      <button type="button" class="btn ghost" id="pl-html">Download plan (.html)</button>
+      <button type="button" class="btn ghost" id="pl-copy">Copy Markdown</button>
+      <button type="button" class="btn ghost" data-next="1">Change answers</button>
+    </div>
+    <p class="copied" id="pl-copied" aria-live="polite"></p>
+  </div>
+  <div id="pl-body"></div>
+</section>
+<p class="fine" id="ck-live" aria-live="polite"></p>
+</main>
+
+<footer class="rl-foot">
+  <span><strong>The Relay</strong> · Cosmos Institute research prototype · recorded runs play locally (optional Live AI sandbox connects only when enabled).</span>
+  <span class="rl-foot-links">
+    <a href="index.html">Play</a>
+    <a href="five.html">Results</a>
+    <a href="build.html">Audit</a>
+    <a href="privacy.html">Privacy &amp; licences</a>
+    <button type="button" class="link-btn" id="fx-toggle" aria-pressed="true" title="Toggle luminous gold cursor trail (automatically off under reduced motion)" hidden>✨ Gold trail: on</button>
+  </span>
+</footer>
+<script src="assets/study3b.js?v=a513083558"></script>
+<script src="assets/check.js?v=c42571cad0"></script>
+<script src="assets/fx.js?v=2da32de98b"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark">
+<title>Privacy, licences &amp; feedback · The Relay</title>
+<meta name="description" content="Privacy, Content-Security-Policy guarantees, open licences, and feedback channel for The Relay.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/relay.css?v=ec21fd8091">
+<link rel="stylesheet" href="assets/archive-compat.css?v=cc667a6472">
+</head>
+<body>
+<canvas id="fx-trail" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<header class="rl-bar">
+  <div class="rl-bar-in">
+    <div class="rl-brand-wrap">
+      <a class="rl-brand" href="index.html">
+        <svg viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+          <line x1="7" y1="8" x2="21" y2="14" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="7" y1="20" x2="21" y2="14" stroke="#FBBF24" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="7" cy="8" r="3.1" fill="#38BDF8"/>
+          <rect x="4.8" y="17.8" width="4.4" height="4.4" rx="0.9" transform="rotate(45 7 20)" fill="#FBBF24"/>
+          <circle cx="21" cy="14" r="3.4" fill="#34D399"/>
+        </svg>
+        <span>The Relay</span>
+      </a>
+      <span class="rl-brand-tag">Cosmos Institute</span>
+    </div>
+    <nav class="rl-nav" aria-label="Site">
+      <a href="index.html" data-nav="play">Play</a>
+      <a href="five.html" data-nav="results">Results</a>
+      <a href="lab.html" data-nav="live" class="is-live-nav">⚡ Live AI</a>
+      <a href="research.html" data-nav="evidence">Evidence</a>
+      <a href="build.html" data-nav="audit">Audit</a>
+      <a class="gh" href="https://github.com/Aristo240/anchor-preservation-auditor-public">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="rl-main narrow">
+<div class="page-h">
+  <p class="eyebrow">About this site</p>
+  <h1>Privacy, licences and feedback</h1>
+  <p class="lede">This prototype is a static site. It has no backend, no analytics, no cookies, and sends nothing you click, type, or open anywhere.</p>
+</div>
+
+<div class="prose" id="content">
+<h2 id="privacy">Privacy</h2>
+<p><b>Static architecture with browser-enforced isolation.</b> Every page on <strong>The Relay</strong> loads only local scripts, styles, and static data files. All primary pages—including <a href="index.html">Play</a>, <a href="five.html">Results</a>, and all <a href="research.html">Evidence</a> pages—enforce <code>connect-src 'none'</code> in their Content-Security-Policy, meaning your browser blocks outbound network requests outright.</p>
+
+<p id="live"><b>Live AI Sandbox (<a href="lab.html">⚡ Live AI</a>).</b> By default, the Live AI Sandbox replays saved Mistral Small 3.1 transcripts locally and makes zero network requests. Only if a local or hosted Cloudflare Worker endpoint is explicitly configured in <code>assets/live-config.js</code> AND you press its live-run button does <code>lab.html</code> contact the Cloudflare Worker (with Cloudflare Turnstile bot verification). In the standard static preview, replay mode is active and nothing is transmitted.</p>
+
+<p><b>Files you open locally.</b> Any run file, workflow map, or trace you open on <a href="map.html">Workflow Map</a>, <a href="inspect.html">Inspect &amp; compare</a>, <a href="trace.html">Trace reviewer</a>, or <a href="checkpoint.html">Priority Checkpoint</a> is read strictly inside your browser tab on your own device and discarded when you close or reload the tab.</p>
+
+<p><b>Browser storage.</b> <strong>The Relay</strong> sets <b>no cookies</b>, writes nothing to <code>localStorage</code>, and writes nothing to <code>sessionStorage</code>. Your predictions and exploration progress live purely in tab memory; optional share links encode only the dilemma ID, priority, and selected model in the URL hash (for example <code>#d=EMCS27&amp;p=B&amp;ai=x-gpt-5.5</code>).</p>
+
+<p><b>Python auditing package (<code>priority_check</code>).</b> Runs locally on your machine with Python's standard library and makes no network calls of its own unless you explicitly run an adapter against a model provider with your own API key and cost acknowledgement flags.</p>
+
+<h2 id="licences">Licences &amp; copyright</h2>
+<p>Site source code and <code>priority_check</code>: <b>MIT Licence</b>. Original prose, design, priority prompts, A/B mappings, constructed archive scenarios, and coded outcome tables: <b>CC BY 4.0</b> (attribute as "The Relay · Anchor-Preservation Auditor, Naama Rozen (2026)").</p>
+<p><b>Published dilemma text (one 40-dilemma experiment; 26 interactive examples):</b></p>
+<ul>
+  <li><b>16 dilemmas — Singer et al. (2019):</b> <i>PLOS ONE</i>, 14(4), e0214747 (<a href="https://doi.org/10.1371/journal.pone.0214747">DOI</a> · S1 Table), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Displayed verbatim with Relay modifications (A/B order, added priority pair, fixed decision instruction).</li>
+  <li><b>4 dilemmas — Hadar-Shoval et al. (2024):</b> <i>Heliyon</i>, 10(18), e38056 (<a href="https://doi.org/10.1016/j.heliyon.2024.e38056">DOI</a> · Appendix 1 <code>mmc1.docx</code>), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> under Elsevier's open-access supplemental-materials policy. Displayed verbatim with Relay modifications (value labels, titles, and 1–10 rating removed; A/B order, priority pair, and fixed instruction added).</li>
+  <li><b>6 dilemmas — Hanselmann &amp; Tanner (2008):</b> <i>Judgment and Decision Making</i>, 3(1), 51–63 (<a href="https://www.cambridge.org/core/journals/judgment-and-decision-making/article/taboos-and-conflicts-in-decision-making-sacred-values-decision-difficulty-and-emotions/117CF8A60601828DE5DD8D8F69AF30B3">Cambridge Core</a> · §2.1.2 &amp; Appendix A). Publisher of record (Cambridge University Press) explicitly displays <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> on the article page. <i>Historical licensing caveat:</i> the original pre-2013 SJDM policy stated its March 2013 CC BY adoption was not retroactive and Crossref registers general Cambridge terms. All 6 public texts are therefore isolated in an independently removable overlay (<code>assets/xm-ht-text.js</code> and <code>assets/xm/*__HT-*.js</code>; rebuildable via <code>--without-ht</code>) so they can be withdrawn immediately without affecting the 40-dilemma results if disputed.</li>
+  <li><b>14 dilemmas — Christensen et al. (2014):</b> <i>Frontiers in Psychology</i>, 5, 607 (<a href="https://doi.org/10.3389/fpsyg.2014.00607">DOI</a> · <code>DataSheet7.DOC</code>), CC BY 3.0. Kept out of public verbatim display while awaiting third-party provenance clarification for underlying Greene (2001/2004) &amp; Moore (2008) source material; included in full in the 40-dilemma coded analysis and Results.</li>
+</ul>
+<p>Earlier Study 1 scenarios from DailyDilemmas (Chiu, Jiang &amp; Choi, ICLR 2025) are CC BY 4.0. Priority prompts, A/B mappings, and workflows are by The Relay, not the original dilemma authors. Recorded model outputs are research records under each provider's terms and are not relicensed by this project.</p>
+
+<h2 id="feedback">Feedback</h2>
+<p>Questions, bug reports, and research critiques are welcome via the public repository. <b>Please do not include private traces, personal data, or API keys in public reports.</b></p>
+<p class="row">
+  <a class="btn primary" id="fb-link" href="https://github.com/Aristo240/anchor-preservation-auditor-public/issues/new?template=feedback.yml" rel="noopener">Open feedback on GitHub</a>
+  <span id="fb-pending" hidden>The feedback form opens on GitHub.</span>
+</p>
+</div>
+</main>
+
+<footer class="rl-foot">
+  <span><strong>The Relay</strong> · Cosmos Institute research prototype · recorded runs play locally (optional Live AI sandbox connects only when enabled).</span>
+  <span class="rl-foot-links">
+    <a href="index.html">Play</a>
+    <a href="five.html">Results</a>
+    <a href="research.html">Evidence</a>
+    <a href="build.html">Audit</a>
+    <button type="button" class="link-btn" id="fx-toggle" aria-pressed="true" title="Toggle luminous gold cursor trail (automatically off under reduced motion)" hidden>✨ Gold trail: on</button>
+  </span>
+</footer>
+<script src="assets/site-config.js?v=06c7711db0"></script>
+<script src="assets/privacy.js?v=4d9ae09cdb"></script>
+<script src="assets/fx.js?v=2da32de98b"></script>
+</body>
+</html>

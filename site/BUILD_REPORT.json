@@ -1,0 +1,178 @@
+{
+ "what_this_is": "build report of the showcase_v11_relay public candidate",
+ "source_dir": "showcase_v11_relay/",
+ "source_commit": "e1a97ccda9299e8dac964d6bda0ea63c9ddf76be",
+ "source_had_uncommitted_changes": false,
+ "files_copied": 348,
+ "copy_only_changes": {
+  "assets/library-expanded-data.js": {
+   "public_view": "rights-blocked texts withheld (build_site_library.public_view)"
+  },
+  "audit.html": {
+   "stale_header_removed": 0,
+   "local_footer_removed": 0,
+   "asset_versions": 1
+  },
+  "auditor.html": {
+   "stale_header_removed": 0,
+   "local_footer_removed": 0,
+   "asset_versions": 1
+  },
+  "build.html": {
+   "stale_header_removed": 0,
+   "local_footer_removed": 0,
+   "asset_versions": 5
+  },
+  "check.html": {
+   "stale_header_removed": 0,
+   "local_footer_removed": 0,
+   "asset_versions": 1
+  },
+  "checkpoint.html": {
+   "stale_header_removed": 0,
+   "local_footer_removed": 0,
+   "asset_versions": 5
+  },
+  "compare.html": {
+   "stale_header_removed": 0,
+   "local_footer_removed": 0,
+   "asset_versions": 1
+  },
+  "data.html": {
+   "stale_header_removed": 0,
+   "local_footer_removed": 0,
+   "asset_versions": 8
+  },
+  "data/library_expanded.json": {
+   "public_view": "rights-blocked texts withheld (build_site_library.public_view)"
+  },
+  "design.html": {
+   "stale_header_removed": 0,
+   "local_footer_removed": 0,
+   "asset_versions": 8
+  },
+  "discover.html": {
+   "stale_header_removed": 0,
+   "local_footer_removed": 0,
+   "asset_versions": 1
+  },
+  "experiment.html": {
+   "stale_header_removed": 0,
+   "local_footer_removed": 0,
+   "asset_versions": 5
+  },
+  "faq.html": {
+   "stale_header_removed": 0,
+   "local_footer_removed": 0,
+   "asset_versions": 8
+  },
+  "five.html": {
+   "stale_header_removed": 0,
+   "local_footer_removed": 0,
+   "asset_versions": 7
+  },
+  "index.html": {
+   "stale_header_removed": 0,
+   "local_footer_removed": 0,
+   "asset_versions": 9
+  },
+  "inspect.html": {
+   "stale_header_removed": 0,
+   "local_footer_removed": 0,
+   "asset_versions": 8
+  },
+  "investigate.html": {
+   "stale_header_removed": 0,
+   "local_footer_removed": 0,
+   "asset_versions": 1
+  },
+  "lab.html": {
+   "stale_header_removed": 0,
+   "local_footer_removed": 0,
+   "asset_versions": 11
+  },
+  "library.html": {
+   "stale_header_removed": 0,
+   "local_footer_removed": 0,
+   "asset_versions": 10
+  },
+  "map.html": {
+   "stale_header_removed": 0,
+   "local_footer_removed": 0,
+   "asset_versions": 7
+  },
+  "methods.html": {
+   "stale_header_removed": 0,
+   "local_footer_removed": 0,
+   "asset_versions": 8
+  },
+  "models.html": {
+   "stale_header_removed": 0,
+   "local_footer_removed": 0,
+   "asset_versions": 1
+  },
+  "plan.html": {
+   "stale_header_removed": 0,
+   "local_footer_removed": 0,
+   "asset_versions": 5
+  },
+  "play.html": {
+   "stale_header_removed": 0,
+   "local_footer_removed": 0,
+   "asset_versions": 1
+  },
+  "privacy.html": {
+   "stale_header_removed": 0,
+   "local_footer_removed": 0,
+   "asset_versions": 5
+  },
+  "quick.html": {
+   "stale_header_removed": 0,
+   "local_footer_removed": 0,
+   "asset_versions": 1
+  },
+  "research.html": {
+   "stale_header_removed": 0,
+   "local_footer_removed": 0,
+   "asset_versions": 11
+  },
+  "results.html": {
+   "stale_header_removed": 0,
+   "local_footer_removed": 0,
+   "asset_versions": 5
+  },
+  "start.html": {
+   "stale_header_removed": 0,
+   "local_footer_removed": 0,
+   "asset_versions": 1
+  },
+  "study3c.html": {
+   "stale_header_removed": 0,
+   "local_footer_removed": 0,
+   "asset_versions": 5
+  },
+  "study4.html": {
+   "stale_header_removed": 0,
+   "local_footer_removed": 0,
+   "asset_versions": 6
+  },
+  "test.html": {
+   "stale_header_removed": 0,
+   "local_footer_removed": 0,
+   "asset_versions": 6
+  },
+  "trace.html": {
+   "stale_header_removed": 0,
+   "local_footer_removed": 0,
+   "asset_versions": 6
+  }
+ },
+ "excluded_unreferenced_source_files": [
+  "assets/s3b-readings.js",
+  "data/diagnostics.json",
+  "data/examples_index.json",
+  "data/provenance.json",
+  "data/templates.json"
+ ],
+ "not_included": "no research code, no raw records, no private data; site files only"
+}

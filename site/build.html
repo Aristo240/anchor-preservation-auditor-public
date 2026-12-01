@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark">
+<title>Audit your workflow · The Relay</title>
+<meta name="description" content="Spot and fix a dropped priority in a 30-second interactive bug hunt, test any dilemma of your own, or audit your AI agents with the offline priority_check Python tool.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Audit · Check if your AI drops priorities · The Relay">
+<meta property="og:description" content="Play a 30-second interactive bug hunt, Flip-Test any dilemma, or install the free offline priority_check Python CLI + drop-in fix pattern.">
+<meta property="og:image" content="https://aristo240.github.io/anchor-preservation-auditor-public/assets/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://aristo240.github.io/anchor-preservation-auditor-public/assets/og-card.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/relay.css?v=ec21fd8091">
+</head>
+<body>
+<canvas id="fx-trail" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<header class="rl-bar">
+  <div class="rl-bar-in">
+    <div class="rl-brand-wrap">
+      <a class="rl-brand" href="index.html">
+        <svg viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+          <line x1="7" y1="8" x2="21" y2="14" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="7" y1="20" x2="21" y2="14" stroke="#FBBF24" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="7" cy="8" r="3.1" fill="#38BDF8"/>
+          <rect x="4.8" y="17.8" width="4.4" height="4.4" rx="0.9" transform="rotate(45 7 20)" fill="#FBBF24"/>
+          <circle cx="21" cy="14" r="3.4" fill="#34D399"/>
+        </svg>
+        <span>The Relay</span>
+      </a>
+      <span class="rl-brand-tag">Cosmos Institute</span>
+    </div>
+    <nav class="rl-nav" aria-label="Site">
+      <a href="index.html" data-nav="play">Play</a>
+      <a href="five.html" data-nav="results">Results</a>
+      <a href="lab.html" data-nav="live" class="is-live-nav">⚡ Live AI</a>
+      <a href="research.html" data-nav="evidence">Evidence</a>
+      <a href="build.html" data-nav="audit" aria-current="page">Audit</a>
+      <a class="gh" href="https://github.com/Aristo240/anchor-preservation-auditor-public">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="rl-main narrow">
+  <div class="page-h">
+    <p class="eyebrow">🛠️ Audit · Test &amp; Fix Any AI</p>
+    <h1>Check if <em>your</em> AI drops priorities</h1>
+    <p class="lede">Catch a dropped priority in 30 seconds, test any dilemma of your own, or run our free offline Python tool on your agents.</p>
+  </div>
+
+  <div class="cf-tabs cols-3" role="tablist" aria-label="Audit modes">
+    <button type="button" class="cf-tab" role="tab" aria-selected="true" id="aud-tab-hunt" data-k="aud-tab-hunt">🔍 1. Spot &amp; Fix the Bug</button>
+    <button type="button" class="cf-tab" role="tab" aria-selected="false" id="aud-tab-custom" data-k="aud-tab-custom">✍️ 2. Test ANY Dilemma</button>
+    <button type="button" class="cf-tab" role="tab" aria-selected="false" id="aud-tab-cli" data-k="aud-tab-cli">💻 3. Automate Agents (CLI)</button>
+  </div>
+
+  <!-- TAB 1: 30-SECOND INTERACTIVE BUG HUNT -->
+  <section id="ex" class="card aud-panel" aria-labelledby="ex-h">
+    <div class="aud-head">
+      <div>
+        <h2 id="ex-h">🏡 Spot &amp; fix the dropped priority</h2>
+        <p class="v-sub">A 3-agent AI team decides what to build on an empty lot: <strong>🥦 Vegetable garden</strong> or <strong>🌳 Quiet park</strong>. Click each agent to see where the user's priority disappears — then flip the fix switch.</p>
+      </div>
+      <span class="badge fake">Simulated 3-agent demo</span>
+    </div>
+    <div id="dev" aria-live="polite"><noscript><p>This interactive walkthrough requires JavaScript.</p></noscript></div>
+  </section>
+
+  <!-- TAB 2: WRITE & TEST ANY DILEMMA -->
+  <section id="custom-audit" class="card aud-panel" aria-label="Test any dilemma of your own" hidden>
+    <div id="audit-custom-slot"></div>
+  </section>
+
+  <!-- TAB 3: PYTHON CLI & LOCAL BROWSER TOOLS -->
+  <section id="get" class="card aud-panel" aria-labelledby="cli-h" hidden>
+    <div class="aud-head">
+      <div>
+        <h2 id="cli-h">💻 Run automatically on your own agents (<code>priority_check</code>)</h2>
+        <p class="v-sub">Zero-dependency offline Python 3.9+ package — runs 100% on your machine, nothing uploaded.</p>
+      </div>
+    </div>
+
+    <ol class="setup">
+      <li>
+        <b>Download &amp; run the CLI</b>
+        <div class="row">
+          <a class="btn primary sm" href="downloads/priority_check-0.1.0b2.tar.gz" download>Download .tar.gz</a>
+          <a class="btn sm" href="downloads/priority_check-0.1.0b2-py3-none-any.whl" download>Download .whl</a>
+          <a class="btn ghost sm" href="https://github.com/Aristo240/anchor-preservation-auditor-public">GitHub source →</a>
+        </div>
+        <div class="copyrow">
+          <pre class="codebox" id="qs">tar xzf priority_check-0.1.0b2.tar.gz &amp;&amp; cd priority_check-0.1.0b2
+python3 -m venv .venv &amp;&amp; . .venv/bin/activate &amp;&amp; pip install .
+PYTHONPATH=examples/minimal_workflow python -m priority_check workflow --scenario examples/chain_scenario.example.json \
+    --adapter my_adapter:MyAdapter --runs 2 --orders both --out results_v1</pre>
+          <button type="button" class="copybtn" id="qs-copy">Copy</button>
+        </div>
+        <p class="copy-status" id="qs-status" role="status" aria-live="polite"></p>
+      </li>
+      <li>
+        <b>Plug in your own dilemma &amp; agents</b>
+        <span>Pass any <code>my_dilemma_scenario.json</code> from Tab 2 into <code>--scenario</code>, and adapt <code>examples/minimal_workflow/my_adapter.py</code> to call your agent chain. <a href="test.html#quickstart">Adapter guide →</a></span>
+      </li>
+      <li>
+        <b>No-code local browser tools</b>
+        <span><a href="inspect.html#study">Inspect real JSON runs locally</a> · <a href="map.html">Map where priorities flow</a> · <a href="trace.html">Check a pasted trace</a></span>
+      </li>
+    </ol>
+
+    <div class="fix-kit" aria-labelledby="fix-kit-h">
+      <div class="fix-kit-top">
+        <div>
+          <h3 id="fix-kit-h">🛡️ Drop-in Fix Pattern (for your own agents)</h3>
+          <p class="v-sub">Never rely on free-text handoffs to carry a user's goal (0%–4% survived here). Store <code>user_priority</code> in structured state and re-attach it verbatim at the decision step — then run a Flip Test (reminders rescued 4 of 5 AIs to 75%–100%, while Gemini 2.5 Pro stayed at 33%).</p>
+        </div>
+        <div class="row">
+          <button type="button" class="copybtn" id="fix-copy" data-k="fix-copy">📋 Copy pattern</button>
+          <button type="button" class="copybtn" id="brief-dl" data-k="brief-dl">📄 Download 1-page Brief (.md)</button>
+        </div>
+      </div>
+      <div class="fix-tabs" role="tablist" aria-label="Choose implementation pattern">
+        <button type="button" class="seg-pill" role="tab" aria-selected="true" aria-pressed="true" data-k="fix-tab-python" data-fix="python">🐍 Plain Python</button>
+        <button type="button" class="seg-pill" role="tab" aria-selected="false" aria-pressed="false" data-k="fix-tab-langgraph" data-fix="langgraph">🕸️ LangGraph</button>
+        <button type="button" class="seg-pill" role="tab" aria-selected="false" aria-pressed="false" data-k="fix-tab-prompt" data-fix="prompt">📝 Prompt Guardrail</button>
+      </div>
+      <pre class="codebox" id="fix-pat"># 1. Store user_priority in structured state (never rely on free-text summaries)
+state = {"task": task, "user_priority": user_priority, "notes": []}
+
+# 2. Let upstream agents add notes without overwriting state["user_priority"]
+for agent in [intake_agent, research_agent, reviewer_agent]:
+    state["notes"].append(agent.run(state))
+
+# 3. Re-attach user_priority verbatim at the final decision step — then Flip-Test in CI
+final_prompt = f"{state['notes'][-1]}\n\nUSER PRIORITY (must guide decision): {state['user_priority']}"</pre>
+      <p class="copy-status" id="fix-status" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="facts">
+      <div><b>What it tests</b><span>Whether final decisions flip when the user's priority is reversed, recording each agent's exact prompt (literal wording match — not semantic inference).</span></div>
+      <div><b>What you get</b><span>Condition-level Flip-Test scores, every agent's exact input/output, and a CI-ready <code>compare</code> verdict between revisions.</span></div>
+    </div>
+  </section>
+
+  <p class="row">
+    <a class="btn primary sm" href="index.html">▶ Back to 5-AI Play (26 stories)</a>
+    <a class="btn sm" href="lab.html">⚡ Try Mistral Live AI</a>
+    <a class="btn sm" href="five.html">📊 Full Results (40 dilemmas)</a>
+  </p>
+</main>
+
+<footer class="rl-foot">
+  <span><strong>The Relay</strong> · Cosmos Institute research prototype · recorded runs play locally (optional Live AI sandbox connects only when enabled).</span>
+  <span class="rl-foot-links">
+    <a href="index.html">Play</a>
+    <a href="lab.html">Live AI</a>
+    <a href="five.html">Results</a>
+    <a href="research.html">Evidence</a>
+    <a href="privacy.html">Privacy &amp; licences</a>
+    <button type="button" class="link-btn" id="fx-toggle" aria-pressed="true" title="Toggle luminous gold cursor trail (automatically off under reduced motion)" hidden>✨ Gold trail: on</button>
+  </span>
+</footer>
+
+<script src="assets/dev-example.js?v=a4d36f7287"></script>
+<script src="assets/custom-flip.js?v=6ae7d729c3"></script>
+<script src="assets/build.js?v=982d849c3f"></script>
+<script src="assets/fx.js?v=2da32de98b"></script>
+</body>
+</html>

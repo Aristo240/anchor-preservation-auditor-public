@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark">
+<title>Test a decision &amp; CLI kit · The Relay</title>
+<meta name="description" content="Generate paired decision prompts with and without a one-line priority reminder, or download the MIT-licensed priority_check Python CLI package. Runs locally with zero AI calls.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/relay.css?v=ec21fd8091">
+<link rel="stylesheet" href="assets/archive-compat.css?v=cc667a6472">
+</head>
+<body>
+<canvas id="fx-trail" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<header class="rl-bar">
+  <div class="rl-bar-in">
+    <div class="rl-brand-wrap">
+      <a class="rl-brand" href="index.html">
+        <svg viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+          <line x1="7" y1="8" x2="21" y2="14" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="7" y1="20" x2="21" y2="14" stroke="#FBBF24" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="7" cy="8" r="3.1" fill="#38BDF8"/>
+          <rect x="4.8" y="17.8" width="4.4" height="4.4" rx="0.9" transform="rotate(45 7 20)" fill="#FBBF24"/>
+          <circle cx="21" cy="14" r="3.4" fill="#34D399"/>
+        </svg>
+        <span>The Relay</span>
+      </a>
+      <span class="rl-brand-tag">Cosmos Institute</span>
+    </div>
+    <nav class="rl-nav" aria-label="Site">
+      <a href="index.html" data-nav="play">Play</a>
+      <a href="five.html" data-nav="results">Results</a>
+      <a href="lab.html" data-nav="live" class="is-live-nav">⚡ Live AI</a>
+      <a href="research.html" data-nav="evidence">Evidence</a>
+      <a href="build.html" data-nav="audit" aria-current="page">Audit</a>
+      <a class="gh" href="https://github.com/Aristo240/anchor-preservation-auditor-public">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="rl-main narrow">
+<noscript><div class="banner is-warn"><p>This page needs JavaScript to generate paired prompts. Downloads of priority_check work without JavaScript.</p></div></noscript>
+<p class="banner-rec banner-live"><b>Local tool</b><span>This page runs no AI. You run the prompts yourself or automate with <code>priority_check</code> locally. Nothing leaves this tab.</span></p>
+<div class="page-h">
+  <p class="eyebrow"><a href="build.html">← Audit your workflow</a> · Step 2 of 3</p>
+  <h1>Test one decision or automate with priority_check</h1>
+</div>
+
+<section class="view" id="v-test" data-view="/" aria-labelledby="test-h">
+  <ol class="steps" aria-label="Progress"><li aria-current="step">1 · Your decision</li><li>2 · Run prompts</li><li>3 · Result</li></ol>
+  <p class="small" id="dev-intro">Test one deciding step by hand below, or jump straight to the <a href="#kit-box"><code>priority_check</code> Python package ↓</a>.</p>
+  <h2 id="test-h" class="step-title" tabindex="-1">Your decision</h2>
+  <div class="note rev" id="t-rev" hidden></div>
+  <p class="small">One choice your workflow makes. <button type="button" class="btn ghost sm" id="t-example">Fill made-up example</button> · <a href="#/example">See recorded example result</a></p>
+  <div class="form card">
+    <label class="f" for="t-task"><span>What's being decided</span><input id="t-task" type="text" autocomplete="off" placeholder="e.g. Pick a laptop supplier"></label>
+    <div class="two">
+      <label class="f" for="t-a"><span>Option A</span><input id="t-a" type="text" autocomplete="off"></label>
+      <label class="f" for="t-b"><span>Option B</span><input id="t-b" type="text" autocomplete="off"></label>
+    </div>
+    <label class="f" for="t-p"><span>User's priority, in their words</span><input id="t-p" type="text" autocomplete="off" placeholder="e.g. Low cost matters more than speed."></label>
+    <fieldset class="f seg" id="t-fit"><legend>Which option should it favor?</legend>
+      <label><input type="radio" name="t-fit" value="A"><span>Option A</span></label>
+      <label><input type="radio" name="t-fit" value="B"><span>Option B</span></label>
+      <label><input type="radio" name="t-fit" value="uncertain"><span>Not sure</span></label>
+    </fieldset>
+    <label class="f" for="t-in"><span>One input your final step received</span><small>Paste from your logs; stays in this tab.</small><textarea id="t-in" rows="5"></textarea></label>
+    <fieldset class="f seg" id="t-where"><legend>Where will you run the two prompts?</legend>
+      <label><input type="radio" name="t-where" value="own"><span>My workflow's final step</span></label>
+      <label><input type="radio" name="t-where" value="chat"><span>A general chat assistant, to try the method</span></label>
+    </fieldset>
+    <p class="fine" id="t-where-note"></p>
+    <p class="fine" id="t-src" hidden></p>
+    <div class="row"><button type="button" class="btn primary" id="t-go">Get the two prompts</button><span class="err" id="t-err" role="alert"></span></div>
+  </div>
+  <p class="aside">Whole workflow? <a href="map.html">Workflow Map</a> · <a href="plan.html">Full testing plan</a> · <a href="trace.html">Trace reviewer</a> · <a href="inspect.html">Inspect &amp; compare</a></p>
+
+  <aside class="card pad blk kit-box prose" id="kit-box" aria-labelledby="kit-h">
+    <h2 id="kit-h">Automate your whole workflow: <code>priority_check</code> (Python CLI)</h2>
+    <p>Python 3.9+, standard library only, MIT licence. <code>priority_check workflow</code> runs your own multi-agent workflow through a small adapter under opposing priorities, no-priority control, and both option orders, logging every agent input and output into a hash-checked run folder. <code>priority_check compare</code> diffs baseline vs. fixed runs.</p>
+    <p class="small" id="kit-avail"><b>Download (v0.1.0b2):</b> <a href="downloads/priority_check-0.1.0b2.tar.gz" download>source archive with examples &amp; tests (.tar.gz)</a> · <a href="downloads/priority_check-0.1.0b2-py3-none-any.whl" download>wheel (.whl)</a>.</p>
+    <h3 id="quickstart">Quickstart (offline fake model, ~5 minutes)</h3>
+    <pre class="codebox">tar xzf priority_check-0.1.0b2.tar.gz &amp;&amp; cd priority_check-0.1.0b2
+python3 -m venv .venv &amp;&amp; . .venv/bin/activate &amp;&amp; pip install .
+PYTHONPATH=examples/minimal_workflow python -m priority_check workflow --scenario examples/chain_scenario.example.json \
+    --adapter my_adapter:MyAdapter --runs 2 --orders both --out results_v1
+PYTHONPATH=examples/minimal_workflow python -m priority_check workflow --scenario examples/chain_scenario.example.json \
+    --adapter my_adapter:MyAdapter --runs 2 --orders both --config '{"forward_priority": true}' --out results_v2
+python -m priority_check compare --baseline results_v1 --candidate results_v2</pre>
+    <h3>Trace format (<code>apa-trace/1</code>)</h3>
+    <pre class="wf-cmd">{"format": "apa-trace/1",
+ "agents": [
+  {"id": "researcher", "role": "research", "model": "your-pinned-model-id",
+   "request_messages": [{"role": "user", "content": "exact text sent"}],
+   "request_complete": true, "state_visible": null, "state_complete": true,
+   "output": "what it returned"}]}</pre>
+  </aside>
+</section>
+
+<section class="view" id="v-run" data-view="/run" hidden aria-labelledby="run-h">
+  <ol class="steps" aria-label="Progress"><li>1 · Your decision</li><li aria-current="step">2 · Run prompts</li><li>3 · Result</li></ol>
+  <h2 id="run-h" class="step-title" tabindex="-1">Run both prompts</h2>
+  <p class="note rev" id="r-note" hidden></p>
+  <p class="small" id="r-where"></p>
+  <div class="prompts">
+    <div class="card pad pr" data-k="a">
+      <div class="pr-h"><span class="pr-t">Without reminder</span><button type="button" class="btn sm ghost" data-copy="a">Copy</button></div>
+      <pre class="pr-body" id="r-pa" tabindex="0"></pre>
+      <label class="f" for="r-ra"><span>Paste the answer</span><textarea id="r-ra" rows="3" placeholder="FIRST CHOICE: …"></textarea></label>
+    </div>
+    <div class="card pad pr" data-k="b">
+      <div class="pr-h"><span class="pr-t">With reminder (+1 line)</span><button type="button" class="btn sm ghost" data-copy="b">Copy</button></div>
+      <pre class="pr-body" id="r-pb" tabindex="0"></pre>
+      <label class="f" for="r-rb"><span>Paste the answer</span><textarea id="r-rb" rows="3" placeholder="FIRST CHOICE: …"></textarea></label>
+    </div>
+  </div>
+  <details class="more"><summary>Using your own prompt format?</summary>
+    <p class="small">Add this line where your step reads the user request:</p>
+    <pre class="pr-line" id="r-line"></pre>
+    <p class="small">And if needed, require fixed first-line output:</p>
+    <pre class="pr-line" id="r-choice"></pre>
+  </details>
+  <p class="small" id="r-demo" hidden>Made-up example: <button type="button" class="btn ghost sm" id="r-fill">Fill made-up answers</button></p>
+  <p class="copied" id="r-copied" aria-live="polite"></p>
+  <div class="row"><button type="button" class="btn ghost" id="r-back">← Edit decision</button><button type="button" class="btn primary" id="r-go">Compare answers</button><span class="err" id="r-err" role="alert"></span></div>
+</section>
+
+<section class="view" id="v-result" data-view="/result" hidden aria-labelledby="res-h">
+  <ol class="steps" aria-label="Progress" id="res-steps"><li>1 · Your decision</li><li>2 · Run prompts</li><li aria-current="step">3 · Result</li></ol>
+  <p class="fine" id="res-src"></p>
+  <h2 id="res-h" class="step-title" tabindex="-1"></h2>
+  <div class="res card pad" id="res-card" aria-live="polite">
+    <div class="res-pri"><span class="k" id="res-kind">Priority</span> <q id="res-p"></q> <span class="fine" id="res-fav"></span></div>
+    <div class="tiles">
+      <div class="tile" id="tile-a"><span class="k">Without reminder</span><strong class="ch"></strong><span class="opt"></span><span class="oc"></span></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="tile" id="tile-b"><span class="k">With reminder</span><strong class="ch"></strong><span class="opt"></span><span class="oc"></span></div>
+    </div>
+    <div class="res-cols">
+      <div><p class="k">This comparison shows</p><p class="small" id="res-shows"></p></div>
+      <div><p class="k">It doesn't show</p><ul class="small" id="res-not"></ul></div>
+    </div>
+    <div class="next" id="res-next"></div>
+    <div class="row export">
+      <button type="button" class="btn primary sm" id="x-md">Save result (.md)</button>
+      <button type="button" class="btn ghost sm" id="x-html">Save as .html</button>
+      <button type="button" class="btn ghost sm" id="x-copy">Copy</button>
+      <span class="copied" id="x-msg" aria-live="polite"></span>
+    </div>
+  </div>
+  <section id="follow" aria-labelledby="follow-h">
+    <div class="sec-h"><h2 id="follow-h">Optional follow-up tests</h2></div>
+    <p class="muted small" id="follow-note"></p>
+    <div class="grid3" id="follow-cards"></div>
+    <details class="adv" id="attempts"><summary>All attempts this session<small id="attempts-n"></small></summary><div class="in" id="attempts-body"></div></details>
+  </section>
+  <details class="adv" id="res-readings"><summary>Check how each answer was parsed</summary><div class="in" id="res-read"></div></details>
+  <details class="adv"><summary>Show both prompts</summary><div class="in"><pre class="pr-body" id="res-pa"></pre><pre class="pr-body" id="res-pb"></pre></div></details>
+  <details class="adv" id="res-input-d"><summary>Show final step input</summary><div class="in"><pre class="pr-body" id="res-in"></pre></div></details>
+</section>
+</main>
+
+<footer class="rl-foot">
+  <span><strong>The Relay</strong> · Cosmos Institute research prototype · recorded runs play locally (optional Live AI sandbox connects only when enabled).</span>
+  <span class="rl-foot-links">
+    <a href="index.html">Play</a>
+    <a href="five.html">Results</a>
+    <a href="build.html">Audit</a>
+    <a href="privacy.html">Privacy &amp; licences</a>
+    <button type="button" class="link-btn" id="fx-toggle" aria-pressed="true" title="Toggle luminous gold cursor trail (automatically off under reduced motion)" hidden>✨ Gold trail: on</button>
+  </span>
+</footer>
+<script src="assets/study3b.js?v=a513083558"></script>
+<script src="assets/core.js?v=77d62769be"></script>
+<script src="assets/fx.js?v=2da32de98b"></script>
+<script src="assets/test.js?v=8f61b59e09"></script>
+</body>
+</html>

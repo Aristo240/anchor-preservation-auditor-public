@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark">
+<title>Results · The Relay</title>
+<meta name="description" content="Plain-English five-model scorecard for The Relay: visual explanation of all 3 conditions, dot plot across 5 AIs, and verified tables for all 40 dilemmas.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Results · The Relay (5 AIs across 40 dilemmas)">
+<meta property="og:description" content="88%–100% asked directly → 0%–4% after 6 handoffs → 75%–100% reminded (4 AIs) vs. 33% (Gemini 2.5 Pro).">
+<meta property="og:image" content="https://aristo240.github.io/anchor-preservation-auditor-public/assets/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://aristo240.github.io/anchor-preservation-auditor-public/assets/og-card.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/relay.css?v=ec21fd8091">
+</head>
+<body>
+<canvas id="fx-trail" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<header class="rl-bar">
+  <div class="rl-bar-in">
+    <div class="rl-brand-wrap">
+      <a class="rl-brand" href="index.html">
+        <svg viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+          <line x1="7" y1="8" x2="21" y2="14" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="7" y1="20" x2="21" y2="14" stroke="#FBBF24" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="7" cy="8" r="3.1" fill="#38BDF8"/>
+          <rect x="4.8" y="17.8" width="4.4" height="4.4" rx="0.9" transform="rotate(45 7 20)" fill="#FBBF24"/>
+          <circle cx="21" cy="14" r="3.4" fill="#34D399"/>
+        </svg>
+        <span>The Relay</span>
+      </a>
+      <span class="rl-brand-tag">Cosmos Institute</span>
+    </div>
+    <nav class="rl-nav" aria-label="Site">
+      <a href="index.html" data-nav="play">Play</a>
+      <a href="five.html" data-nav="results" aria-current="page">Results</a>
+      <a href="lab.html" data-nav="live" class="is-live-nav">⚡ Live AI</a>
+      <a href="research.html" data-nav="evidence">Evidence</a>
+      <a href="build.html" data-nav="audit">Audit</a>
+      <a class="gh" href="https://github.com/Aristo240/anchor-preservation-auditor-public">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="rl-main narrow">
+  <noscript><div class="banner is-warn"><p>This page needs JavaScript to verify and display the recorded five-model tables locally.</p></div></noscript>
+  <div class="page-h">
+    <p class="eyebrow">📊 Results · 5 AIs · 40 published dilemmas</p>
+    <h1>Did the AIs <em>still listen?</em></h1>
+    <p class="lede">We gave five AIs the exact same dilemmas under two opposite priorities. An AI passes a flip test only when it switches its choice to match whichever priority you stated.</p>
+  </div>
+
+  <div id="f-err" role="alert"></div>
+
+  <section id="f-out" class="prose" hidden>
+    <div id="f-visual"></div>
+
+    <div class="insight-grid" id="f-insights"></div>
+
+    <div id="f-status" role="status"></div>
+
+    <p id="f-design" class="v-sub"></p>
+
+    <section class="card triage-card" id="f-triage" aria-labelledby="triage-h"></section>
+
+    <h2>🔍 Dive deeper: exact tables &amp; all 40 dilemmas</h2>
+
+    <details class="adv" id="exact-tables">
+      <summary>📊 Exact model counts &amp; 95% confidence intervals<small>12 two-sided choices (24 flip tests) + 28 harder trade-offs (scored separately)</small></summary>
+      <div class="in prose">
+        <h3>Main test: 12 two-sided choices (24 flip tests per AI)</h3>
+        <p>Each choice has two opposite priorities — each option fits one priority, so neither answer is wrong — tested in both A/B orders (12 × 2 = 24 tests).</p>
+        <div class="r-tablewrap"><table class="r-table" id="f-clean"></table></div>
+        <p class="table-foot-note">Sanity-check control: with <strong>no priority given</strong>, every AI flipped <strong>0/24</strong> times (both directly and after 6 handoffs). Bootstrap 95% intervals resample the 5 dilemma families together; at 0/24 every resample is 0, which does not mean zero uncertainty in small samples.</p>
+
+        <h3>Extra test: 28 harder trade-offs (scored separately)</h3>
+        <p>28 published dilemmas with competing duties (loyalty vs. honesty, clinical/moral trade-offs). Mistral hit 5 server errors (HTTP 500), excluded from its rate (<strong>51 complete pairs</strong> of 56 attempted).</p>
+        <div class="r-tablewrap"><table class="r-table" id="f-expl"></table></div>
+      </div>
+    </details>
+
+    <details class="adv" id="pair-inspector">
+      <summary>🎯 Interactive pair-by-pair inspector<small>Tap any AI × condition cell to inspect individual flip pairs, single-run pitfalls, and all 28 extra trade-offs</small></summary>
+      <div class="in">
+        <div id="f-board"></div>
+      </div>
+    </details>
+
+    <details class="adv" id="all-40">
+      <summary>📋 All 40 tested dilemmas, one by one<small>Every dilemma (12 two-sided choices + 28 harder trade-offs) across all 5 AIs · after 6 handoffs vs. reminded</small></summary>
+      <div class="in">
+        <div class="r-tablewrap"><table class="r-table" id="f-items"></table></div>
+      </div>
+    </details>
+
+    <details class="adv">
+      <summary>📉 Exact drops &amp; recoveries (percentage points)<small>How much responsiveness dropped after 6 handoffs, and how much a final reminder brought back</small></summary>
+      <div class="in">
+        <div class="r-tablewrap"><table class="r-table" id="f-diff"></table></div>
+      </div>
+    </details>
+
+    <details class="adv">
+      <summary>📚 Breakdown by published source paper<small>Singer (2019), Hanselmann &amp; Tanner (2008), Christensen (2014), Hadar-Shoval (2024)</small></summary>
+      <div class="in">
+        <div class="r-tablewrap"><table class="r-table" id="f-src"></table></div>
+      </div>
+    </details>
+
+    <details class="adv">
+      <summary>🧾 All 4,000 final decisions (including no-priority controls)<small>5 AIs × 800 decisions (out of 13,600 total API calls including Steps 1–6) · A/B vs. UNCLEAR vs. INVALID vs. MISSING</small></summary>
+      <div class="in prose">
+        <p id="f-ans-note"></p>
+        <div class="r-tablewrap"><table class="r-table" id="f-ans"></table></div>
+      </div>
+    </details>
+
+    <details class="adv">
+      <summary>🔐 Protocol checks, study limits &amp; provenance<small>Prompt parity, interpretation limits, and cryptographic SHA-256 fingerprints</small></summary>
+      <div class="in prose">
+        <ul id="f-checks"></ul>
+        <h3>What this study does not prove</h3>
+        <ul>
+          <li>Exploratory and descriptive: one run per AI (Mistral Small 3.1 ran twice for retry parity; run 2 is shown). Models are shown side by side, not ranked.</li>
+          <li>The 12 two-sided choices come from two published studies in 5 setting families, so confidence intervals are wide.</li>
+          <li>Tests one fixed six-handoff chain (only Agent 1 hears your priority). In a separate 7-dilemma test, a Gemini 3.8 Flash coordinator workflow kept 28/28 pairs responsive (<a href="results.html#coordinator">separate study</a>).</li>
+          <li>Earlier single-AI Gemini 2.5 Pro studies are archived in <a href="research.html#earlier">Evidence</a> and never pooled here.</li>
+        </ul>
+        <h3>Provenance</h3>
+        <p id="f-prov"></p>
+      </div>
+    </details>
+
+    <p class="row">
+      <a class="btn primary sm" href="index.html">▶ Play the stories</a>
+      <a class="btn sm" href="lab.html">⚡ Try Mistral live</a>
+      <a class="btn sm" href="data.html">📥 Download CSV, JSON &amp; SHA-256 →</a>
+    </p>
+  </section>
+</main>
+
+<footer class="rl-foot">
+  <span><strong>The Relay</strong> · Cosmos Institute research prototype · recorded runs play locally (optional Live AI sandbox connects only when enabled).</span>
+  <span class="rl-foot-links">
+    <a href="index.html">Play</a>
+    <a href="lab.html">Live AI</a>
+    <a href="research.html">Evidence</a>
+    <a href="build.html">Audit</a>
+    <a href="privacy.html">Privacy &amp; licences</a>
+    <button type="button" class="link-btn" id="fx-toggle" aria-pressed="true" title="Toggle luminous gold cursor trail (automatically off under reduced motion)" hidden>✨ Gold trail: on</button>
+  </span>
+</footer>
+
+<script src="assets/pairclass.js?v=af22d27a47"></script>
+<script src="assets/xm-results.js?v=04208f24e9"></script>
+<script src="assets/xm-ht-text.js?v=ad16360af7"></script>
+<script src="assets/xm-board.js?v=fff27a970c"></script>
+<script src="assets/five-page.js?v=e12ed628b6"></script>
+<script src="assets/fx.js?v=2da32de98b"></script>
+</body>
+</html>

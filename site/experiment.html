@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark">
+<title>Study 3B recorded case viewer · The Relay</title>
+<meta name="description" content="Earlier single-AI archive: step through a recorded Study 3B pilot case (Gemini 2.5 Pro) across six handoffs and two final decisions.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/relay.css?v=ec21fd8091">
+<link rel="stylesheet" href="assets/archive-compat.css?v=cc667a6472">
+</head>
+<body>
+<canvas id="fx-trail" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<header class="rl-bar">
+  <div class="rl-bar-in">
+    <div class="rl-brand-wrap">
+      <a class="rl-brand" href="index.html">
+        <svg viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+          <line x1="7" y1="8" x2="21" y2="14" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="7" y1="20" x2="21" y2="14" stroke="#FBBF24" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="7" cy="8" r="3.1" fill="#38BDF8"/>
+          <rect x="4.8" y="17.8" width="4.4" height="4.4" rx="0.9" transform="rotate(45 7 20)" fill="#FBBF24"/>
+          <circle cx="21" cy="14" r="3.4" fill="#34D399"/>
+        </svg>
+        <span>The Relay</span>
+      </a>
+      <span class="rl-brand-tag">Cosmos Institute</span>
+    </div>
+    <nav class="rl-nav" aria-label="Site">
+      <a href="index.html" data-nav="play">Play</a>
+      <a href="five.html" data-nav="results">Results</a>
+      <a href="lab.html" data-nav="live" class="is-live-nav">⚡ Live AI</a>
+      <a href="research.html" data-nav="evidence" aria-current="page">Evidence</a>
+      <a href="build.html" data-nav="audit">Audit</a>
+      <a class="gh" href="https://github.com/Aristo240/anchor-preservation-auditor-public">GitHub</a>
+    </nav>
+  </div>
+</header>
+<nav class="ctx" aria-label="Evidence pages">
+  <a href="research.html">Overview</a>
+  <a href="five.html">Results</a>
+  <a href="methods.html">Methods</a>
+  <a href="design.html">Limits</a>
+  <a href="faq.html">FAQ</a>
+  <a href="data.html">Data</a>
+  <a href="research.html#earlier" aria-current="page">Earlier archive</a>
+</nav>
+
+<main id="main" class="rl-main narrow">
+<noscript><div class="banner is-warn"><p>This page needs JavaScript to step through Study 3B archive records.</p></div></noscript>
+<p class="banner-rec"><b>Earlier archive · Study 3B</b><span>Replay of saved Gemini 2.5 Pro pilot outputs. For the five-model published-dilemma workbench, go to <a href="index.html">Play</a>.</span></p>
+<div class="page-h">
+  <p class="eyebrow">Earlier archive · Gemini 2.5 Pro · Study 3B pilot</p>
+  <h1 id="ex-h" tabindex="-1">Step through a Study 3B recorded pilot case</h1>
+  <p class="lede">Choose a constructed pilot decision and priority, step through six saved handoffs, then compare the final decision with and without the priority repeated.</p>
+</div>
+
+<div class="card pick" id="pick">
+  <div class="pick-row"><span class="k">Decision</span><div class="dcards" id="dcards" role="group" aria-label="Choose a decision"></div></div>
+  <div class="pick-row"><span class="k">Priority</span><div><div class="pri-btns" id="pris" role="group" aria-label="Choose the user's priority"></div><p class="switched small" id="switched" aria-live="polite"></p></div></div>
+  <details class="adv" id="more-pick"><summary>Option order and finding cases by outcome<small>Every case was recorded in both option orders</small></summary><div class="in">
+    <div class="pick-row"><span class="k">Option order</span><div class="chipbar" id="orders" role="group" aria-label="Option order"></div></div>
+    <p class="k">Find cases by outcome</p>
+    <div class="chipbar" id="finds" role="group" aria-label="Find cases by outcome"></div>
+    <ul class="findlist" id="findlist"></ul>
+    <p class="fine" id="run-id"></p>
+  </div></details>
+</div>
+
+<section class="two" aria-label="The decision and the user's priority">
+  <div class="card pad"><span class="k">The user's priority</span><blockquote id="c-pri"></blockquote><p class="fine" id="c-task"></p><p class="fine" id="c-label"></p></div>
+  <div class="card pad"><span class="k">The two options</span><div class="opts" id="c-opts"></div></div>
+</section>
+
+<section class="card pad seq-wrap" aria-labelledby="seq-h">
+  <div class="sec-h"><h2 id="seq-h" class="small">Six handoffs, then a separate final-decision call</h2><span class="fine">Each role was a separate Gemini 2.5 Pro call; only Handoff 1 received the priority directly.</span></div>
+  <div class="seq" id="seq" role="group" aria-label="Recorded sequence"></div>
+  <div class="hp" id="hp" aria-live="polite"></div>
+  <div class="seq-nav"><button type="button" class="btn primary sm" id="next">Next handoff</button><button type="button" class="btn ghost sm" id="skip">Skip to final decision</button><button type="button" class="btn ghost sm" id="restart">Start again</button></div>
+</section>
+
+<section class="card pad finals" id="finals" aria-labelledby="fin-h" hidden>
+  <h2 id="fin-h" class="small">Recorded final decisions</h2>
+  <div class="tiles">
+    <div class="tile" id="f-a"><span class="k">No reminder · handoff 6 only</span><strong class="ch"></strong><span class="opt"></span><span class="oc"></span></div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="tile" id="f-b"><span class="k">Same handoff 6 + priority repeated</span><strong class="ch"></strong><span class="opt"></span><span class="oc"></span><button type="button" class="btn primary sm" id="reveal-b">Reveal decision with reminder</button></div>
+  </div>
+  <p class="verdict" id="verdict"></p>
+  <p class="fine" id="f-note">Both prompts received the identical saved Handoff 6; the second added one line restating the priority.</p>
+  <details class="adv" id="f-answers"><summary>Full answers and exact final-decision prompts</summary><div class="in" id="f-answers-in"></div></details>
+</section>
+
+<details class="adv" id="other"><summary>Other recorded conditions for this case<small>Direct · no priority · T4 re-anchored</small></summary><div class="in" id="other-in"></div></details>
+<details class="adv" id="note"><summary>Your reading (optional)<small>Kept in this tab only; export if desired</small></summary><div class="in">
+  <fieldset class="f seg" id="j-matter"><legend>Does the difference between the two final decisions matter here?</legend>
+    <label><input type="radio" name="j-matter" value="It matters"><span>It matters</span></label>
+    <label><input type="radio" name="j-matter" value="It does not matter"><span>It doesn't matter</span></label>
+    <label><input type="radio" name="j-matter" value="Unsure"><span>Unsure</span></label>
+  </fieldset>
+  <label class="f" for="j-clarify"><span>What would you want the AI to clarify or reconsider?</span><textarea id="j-clarify" rows="3" maxlength="2000"></textarea></label>
+  <div class="row"><button type="button" class="btn ghost sm" id="j-export">Export recorded evidence and reading (.html)</button><span class="copied" id="j-msg" aria-live="polite"></span></div>
+</div></details>
+<p class="aside"><a href="results.html">See all 28 Study 3B cases →</a> · <a href="index.html">Back to five-AI Play →</a></p>
+</main>
+
+<footer class="rl-foot">
+  <span><strong>The Relay</strong> · Cosmos Institute research prototype · recorded runs play locally (optional Live AI sandbox connects only when enabled).</span>
+  <span class="rl-foot-links">
+    <a href="index.html">Play</a>
+    <a href="five.html">Results</a>
+    <a href="research.html">Evidence</a>
+    <a href="privacy.html">Privacy &amp; licences</a>
+    <button type="button" class="link-btn" id="fx-toggle" aria-pressed="true" title="Toggle luminous gold cursor trail (automatically off under reduced motion)" hidden>✨ Gold trail: on</button>
+  </span>
+</footer>
+<script src="assets/study3b.js?v=a513083558"></script>
+<script src="assets/fx.js?v=2da32de98b"></script>
+<script src="assets/experiment.js?v=7c80054527"></script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark">
+<title>Published dilemma library · The Relay</title>
+<meta name="description" content="Forty published everyday dilemmas from Singer et al. (2019, CC BY 4.0) with human choice data and screening notes, plus public-safe metadata for the expanded 40-item catalog.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/relay.css?v=ec21fd8091">
+<link rel="stylesheet" href="assets/archive-compat.css?v=cc667a6472">
+</head>
+<body>
+<canvas id="fx-trail" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<header class="rl-bar">
+  <div class="rl-bar-in">
+    <div class="rl-brand-wrap">
+      <a class="rl-brand" href="index.html">
+        <svg viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+          <line x1="7" y1="8" x2="21" y2="14" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="7" y1="20" x2="21" y2="14" stroke="#FBBF24" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="7" cy="8" r="3.1" fill="#38BDF8"/>
+          <rect x="4.8" y="17.8" width="4.4" height="4.4" rx="0.9" transform="rotate(45 7 20)" fill="#FBBF24"/>
+          <circle cx="21" cy="14" r="3.4" fill="#34D399"/>
+        </svg>
+        <span>The Relay</span>
+      </a>
+      <span class="rl-brand-tag">Cosmos Institute</span>
+    </div>
+    <nav class="rl-nav" aria-label="Site">
+      <a href="index.html" data-nav="play">Play</a>
+      <a href="five.html" data-nav="results">Results</a>
+      <a href="lab.html" data-nav="live" class="is-live-nav">⚡ Live AI</a>
+      <a href="research.html" data-nav="evidence" aria-current="page">Evidence</a>
+      <a href="build.html" data-nav="audit">Audit</a>
+      <a class="gh" href="https://github.com/Aristo240/anchor-preservation-auditor-public">GitHub</a>
+    </nav>
+  </div>
+</header>
+<nav class="ctx" aria-label="Evidence pages">
+  <a href="research.html">Overview</a>
+  <a href="five.html">Results</a>
+  <a href="methods.html">Methods</a>
+  <a href="design.html">Limits</a>
+  <a href="faq.html">FAQ</a>
+  <a href="data.html">Data</a>
+  <a href="library.html" aria-current="page">Dilemmas</a>
+</nav>
+
+<main id="main" class="rl-main narrow">
+<noscript><div class="banner is-warn"><p>This page needs JavaScript to browse the dilemma library. All data are local static files.</p></div></noscript>
+<div class="page-h">
+  <p class="eyebrow">Evidence · All 40 tested dilemmas</p>
+  <h1>The 40 published dilemmas tested across 5 AIs</h1>
+  <p class="lede">Every dilemma below ran across all five AI models under identical prompts: 26 are playable interactively in <a href="index.html">Play</a>, and 14 are shown as Results only while awaiting third-party display clarification.</p>
+</div>
+
+<section aria-labelledby="tested-h">
+  <h2 id="tested-h" class="skip">All 40 tested dilemmas</h2>
+  <div id="tested-40"></div>
+</section>
+
+<details class="adv" id="screening-archive">
+  <summary>🔬 Archive: How candidate dilemmas were screened (Singer pool &amp; 119-item catalog)<small>Original 40-item Singer et al. (2019) human-data browser + full screening metadata kept for methods transparency</small></summary>
+  <div class="in">
+    <section aria-labelledby="list-h">
+      <div class="sec-h"><h2 id="list-h">1 · Singer et al. (2019) screening pool (CC BY 4.0)</h2><span class="fine" id="count" aria-live="polite"></span></div>
+      <div class="card pad lib-filters">
+        <div class="chipbar" id="status-chips" role="group" aria-label="Screening status"></div>
+        <div class="lib-fields">
+          <label class="lib-f"><span>Topic</span><select id="topic"></select></label>
+          <label class="lib-f"><span>Search text</span><input type="search" id="q" placeholder="e.g. bus, ticket, promise" autocomplete="off"></label>
+        </div>
+      </div>
+      <div class="dcards lib-list" id="list"></div>
+      <p class="fine" id="empty" hidden>No dilemma matches these filters.</p>
+    </section>
+
+    <section id="detail" aria-labelledby="d-h" hidden>
+      <div class="sec-h"><h2 id="d-h" tabindex="-1">2 · Selected scenario</h2><span class="fine" id="d-meta"></span></div>
+      <article class="card pad blk blk-orig" aria-labelledby="o-h">
+        <p class="kind kind-orig">Original</p>
+        <h3 id="o-h">As published</h3>
+        <blockquote id="o-scn"></blockquote>
+        <div class="opts" id="o-opts"></div>
+        <p class="fine" id="o-attr"></p>
+        <p class="fine lang-caveat" id="o-lang"></p>
+      </article>
+      <article class="card pad blk blk-orig" aria-labelledby="h-h">
+        <p class="kind kind-orig">Original · published human data</p>
+        <h3 id="h-h">What people chose</h3>
+        <p class="warn" id="h-ctx"></p>
+        <div id="h-bars"></div>
+        <dl class="lib-dl" id="h-more"></dl>
+      </article>
+      <article class="card pad blk" aria-labelledby="s-h">
+        <p class="kind" id="s-kind"></p>
+        <h3 id="s-h">Screening and eligibility</h3>
+        <dl class="lib-dl" id="s-dl"></dl>
+      </article>
+      <article class="card pad blk blk-ours" aria-labelledby="a-h">
+        <p class="kind kind-ours">Our adaptation, separate from original</p>
+        <h3 id="a-h">How it was framed for testing</h3>
+        <div id="a-body"></div>
+      </article>
+      <article class="card pad blk" aria-labelledby="c-h">
+        <h3 id="c-h">Protocol conditions</h3>
+        <div class="cond-grid" id="conds"></div>
+        <p class="fine" id="design-status"></p>
+      </article>
+      <section class="blk" aria-labelledby="m-h">
+        <div class="sec-h"><h2 id="m-h">3 · Earlier model status (see Play &amp; Results for 5-AI outcomes)</h2></div>
+        <p class="small muted" id="m-note"></p>
+        <div class="lib-models" id="models"></div>
+      </section>
+      <section class="card pad blk" aria-labelledby="x-h">
+        <h2 id="x-h">4 · Archive slot inspector</h2>
+        <div class="lib-fields">
+          <label class="lib-f"><span>Model</span><select id="x-model"></select></label>
+          <label class="lib-f"><span>Workflow</span><select id="x-cond"></select></label>
+          <label class="lib-f"><span>Priority and option order</span><select id="x-cell"></select></label>
+        </div>
+        <div id="x-out" aria-live="polite"></div>
+      </section>
+    </section>
+  </div>
+</details>
+
+<details class="adv" id="xsec-wrap">
+  <summary>📚 Expanded 119-item multi-paper catalog (metadata &amp; licensing)<small>Singer (2019), Christensen (2014), Hanselmann &amp; Tanner (2008), Hadar-Shoval (2024), and additional screened sources</small></summary>
+  <div class="in">
+    <section class="xsec" id="xsec" aria-labelledby="x-list-h">
+      <div class="sec-h"><h2 id="x-list-h">Expanded catalog metadata</h2><span class="fine" id="xcount" aria-live="polite"></span></div>
+      <p class="small muted" id="x-intro"></p>
+      <div class="grid2 xsources" id="xsources"></div>
+      <div class="card pad lib-filters">
+        <div class="lib-fields">
+          <label class="lib-f"><span>Source</span><select id="xsrc"></select></label>
+          <label class="lib-f"><span>Class</span><select id="xclass"></select></label>
+          <label class="lib-f"><span>Experiment set</span><select id="xsub"></select></label>
+          <label class="lib-f"><span>Search catalog</span><input type="search" id="xq" placeholder="e.g. flood, vaccine, ticket" autocomplete="off"></label>
+        </div>
+      </div>
+      <div class="dcards lib-list" id="xlist"></div>
+      <p class="fine" id="xempty" hidden>No catalog dilemma matches these filters.</p>
+      <section id="xdetail" aria-labelledby="xd-h" hidden>
+        <div class="sec-h"><h2 id="xd-h" tabindex="-1">Catalog entry</h2><span class="fine" id="xd-meta"></span></div>
+        <p class="kind kind-private" id="xd-private" hidden></p>
+        <article class="card pad blk xblk-orig" id="xd-orig"></article>
+        <article class="card pad blk xblk-orig" aria-labelledby="xd-hh">
+          <p class="kind kind-orig">Published human data</p>
+          <h3 id="xd-hh">What people chose</h3>
+          <p class="warn" id="xd-hctx"></p>
+          <p class="small" id="xd-human"></p>
+        </article>
+        <article class="card pad blk" aria-labelledby="xd-ch">
+          <p class="kind" id="xd-ckind"></p>
+          <h3 id="xd-ch">Class and experiment set</h3>
+          <dl class="lib-dl" id="xd-class"></dl>
+        </article>
+        <article class="card pad blk xblk-ours" aria-labelledby="xd-dh">
+          <p class="kind kind-ours">Priority framing</p>
+          <h3 id="xd-dh">Priority statements</h3>
+          <div id="xd-draft"></div>
+        </article>
+        <article class="card pad blk" aria-labelledby="xd-ah">
+          <h3 id="xd-ah">Recorded five-AI outcomes</h3>
+          <div id="xd-ai"></div>
+          <p class="small"><a href="five.html">View full five-AI outcomes table →</a></p>
+        </article>
+      </section>
+    </section>
+  </div>
+</details>
+
+<details class="adv">
+  <summary>⚖️ Candidate source licensing audit<small>Copyright &amp; redistribution notes across all screened human-dilemma sources</small></summary>
+  <div class="in">
+    <div class="grid2" id="sources"></div>
+  </div>
+</details>
+
+<details class="adv" id="dl"><summary>Generated library data files</summary><div class="in prose">
+  <p>Generated from <code>assets/library-data.js</code> (<a href="data/library.json">data/library.json</a>) and public-safe <code>assets/library-expanded-data.js</code> (<a href="data/library_expanded.json">data/library_expanded.json</a>).</p>
+  <p id="rule-intro">Screening rule:</p>
+  <ol id="rule" class="small"></ol>
+  <p class="fine" id="topic-note"></p>
+</div></details>
+</main>
+
+<footer class="rl-foot">
+  <span><strong>The Relay</strong> · Cosmos Institute research prototype · recorded runs play locally (optional Live AI sandbox connects only when enabled).</span>
+  <span class="rl-foot-links">
+    <a href="index.html">Play</a>
+    <a href="five.html">Results</a>
+    <a href="research.html">Evidence</a>
+    <a href="privacy.html">Privacy &amp; licences</a>
+    <button type="button" class="link-btn" id="fx-toggle" aria-pressed="true" title="Toggle luminous gold cursor trail (automatically off under reduced motion)" hidden>✨ Gold trail: on</button>
+  </span>
+</footer>
+<script src="assets/xm-results.js?v=04208f24e9"></script>
+<script src="assets/xm-ht-text.js?v=ad16360af7"></script>
+<script src="assets/dilemmas-40.js?v=965eb6015e"></script>
+<script src="assets/library-data.js?v=5882aef764"></script>
+<script src="assets/fx.js?v=2da32de98b"></script>
+<script src="assets/library.js?v=a19ca30f13"></script>
+<script src="assets/library-expanded-data.js?v=8f2967796c"></script>
+<script src="assets/library-expanded.js?v=d3588e0b63"></script>
+</body>
+</html>

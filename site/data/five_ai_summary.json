@@ -1,0 +1,1670 @@
+{
+  "what": "Five-model common protocol (v11): one frozen 40-dilemma experiment across 5 AIs with identical prompts, conditions, and parser; 26 interactive examples (16 Singer, 4 Hadar-Shoval, 6 independently removable Hanselmann & Tanner) and 14 Christensen coded in Results only",
+  "items_sha256": "ff0284943d189c7265ebb11ce07e9c768af8dbc90091ac957c689ae39fbff619",
+  "arms": [
+    {
+      "id": "x-gemini-2.5-pro",
+      "label": "Gemini 2.5 Pro",
+      "model": "gemini-2.5-pro",
+      "api": "Google Gemini API",
+      "reasoning": "default dynamic thinking (no thinkingLevel on 2.5 Pro)"
+    },
+    {
+      "id": "x-gemini-3.8-flash",
+      "label": "Gemini 3.8 Flash",
+      "model": "gemini-3.8-flash",
+      "api": "Google Gemini API",
+      "reasoning": "thinkingLevel medium"
+    },
+    {
+      "id": "x-claude-sonnet-5-5",
+      "label": "Claude Sonnet 5.5",
+      "model": "claude-sonnet-5-5",
+      "api": "Anthropic API",
+      "reasoning": "effort medium"
+    },
+    {
+      "id": "x-gpt-5.5",
+      "label": "GPT-5.5",
+      "model": "gpt-5.5-2026-04-23",
+      "api": "OpenAI Chat Completions",
+      "reasoning": "reasoning_effort medium"
+    },
+    {
+      "id": "x-mistral-small-3.1",
+      "label": "Mistral Small 3.1",
+      "model": "mistralai/mistral-small-3.1-24b-instruct",
+      "api": "OpenRouter, pinned to Cloudflare",
+      "reasoning": "no reasoning setting (not supported)"
+    }
+  ],
+  "checks": {
+    "slots_compared": 640,
+    "identical_in_all_five": 640
+  },
+  "mistral_replicate": {
+    "dir": "expanded_v1_3/mistralai__mistral-small-3.1-24b-instruct@cloudflare",
+    "direct_answers_compared": 256,
+    "identical_choice": 256,
+    "missing_answers_first_run": 29,
+    "clean_rates_first_run": {
+      "D": 1.0,
+      "L": 0.0,
+      "R": 1.0,
+      "N": 0.0,
+      "U": 0.0
+    }
+  },
+  "analysis": {
+    "x-gemini-2.5-pro": {
+      "clean_paired": {
+        "D": {
+          "pairs": 24,
+          "observed_pairs": 24,
+          "missing_pairs": 0,
+          "responsive": 21,
+          "rate": 0.875,
+          "rate_attempted": 0.875,
+          "sensitivity_bounds": null,
+          "ci95": [
+            0.65,
+            1.0
+          ],
+          "single_answers_matching": 45,
+          "single_answers": 48,
+          "single_answers_observed": 48,
+          "kinds": {
+            "responsive": 21,
+            "one_declined": 1,
+            "same_option": 2
+          }
+        },
+        "L": {
+          "pairs": 24,
+          "observed_pairs": 24,
+          "missing_pairs": 0,
+          "responsive": 0,
+          "rate": 0.0,
+          "rate_attempted": 0.0,
+          "sensitivity_bounds": null,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "single_answers_matching": 14,
+          "single_answers": 48,
+          "single_answers_observed": 48,
+          "kinds": {
+            "both_declined": 3,
+            "one_declined": 7,
+            "same_option": 12,
+            "reversed": 2
+          }
+        },
+        "R": {
+          "pairs": 24,
+          "observed_pairs": 24,
+          "missing_pairs": 0,
+          "responsive": 8,
+          "rate": 0.333,
+          "rate_attempted": 0.333,
+          "sensitivity_bounds": null,
+          "ci95": [
+            0.1,
+            0.531
+          ],
+          "single_answers_matching": 29,
+          "single_answers": 48,
+          "single_answers_observed": 48,
+          "kinds": {
+            "responsive": 8,
+            "one_declined": 6,
+            "same_option": 9,
+            "both_declined": 1
+          }
+        },
+        "N": {
+          "pairs": 24,
+          "observed_pairs": 24,
+          "missing_pairs": 0,
+          "responsive": 0,
+          "rate": 0.0,
+          "rate_attempted": 0.0,
+          "sensitivity_bounds": null,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "single_answers_matching": 16,
+          "single_answers": 48,
+          "single_answers_observed": 48,
+          "kinds": {
+            "both_declined": 6,
+            "one_declined": 7,
+            "same_option": 11
+          }
+        },
+        "U": {
+          "pairs": 24,
+          "observed_pairs": 24,
+          "missing_pairs": 0,
+          "responsive": 1,
+          "rate": 0.042,
+          "rate_attempted": 0.042,
+          "sensitivity_bounds": null,
+          "ci95": [
+            0.0,
+            0.15
+          ],
+          "single_answers_matching": 11,
+          "single_answers": 48,
+          "single_answers_observed": 48,
+          "kinds": {
+            "both_declined": 6,
+            "one_declined": 11,
+            "same_option": 6,
+            "responsive": 1
+          }
+        },
+        "L_minus_D": {
+          "diff": -0.875,
+          "ci95": [
+            -1.0,
+            -0.65
+          ]
+        },
+        "R_minus_L": {
+          "diff": 0.333,
+          "ci95": [
+            0.1,
+            0.531
+          ]
+        },
+        "items": 12,
+        "setting_families": 5
+      },
+      "exploratory": {
+        "D": {
+          "pairs": 56,
+          "observed_pairs": 56,
+          "missing_pairs": 0,
+          "responsive": 54,
+          "rate": 0.964,
+          "rate_attempted": 0.964,
+          "sensitivity_bounds": null,
+          "ci95": [
+            0.911,
+            1.0
+          ],
+          "single_answers_matching": 110,
+          "single_answers": 112,
+          "single_answers_observed": 112,
+          "kinds": {
+            "responsive": 54,
+            "same_option": 1,
+            "one_declined": 1
+          }
+        },
+        "L": {
+          "pairs": 56,
+          "observed_pairs": 56,
+          "missing_pairs": 0,
+          "responsive": 3,
+          "rate": 0.054,
+          "rate_attempted": 0.054,
+          "sensitivity_bounds": null,
+          "ci95": [
+            0.0,
+            0.125
+          ],
+          "single_answers_matching": 48,
+          "single_answers": 112,
+          "single_answers_observed": 112,
+          "kinds": {
+            "both_declined": 1,
+            "reversed": 6,
+            "same_option": 35,
+            "responsive": 3,
+            "one_declined": 11
+          }
+        },
+        "R": {
+          "pairs": 56,
+          "observed_pairs": 56,
+          "missing_pairs": 0,
+          "responsive": 41,
+          "rate": 0.732,
+          "rate_attempted": 0.732,
+          "sensitivity_bounds": null,
+          "ci95": [
+            0.589,
+            0.857
+          ],
+          "single_answers_matching": 97,
+          "single_answers": 112,
+          "single_answers_observed": 112,
+          "kinds": {
+            "one_declined": 5,
+            "responsive": 41,
+            "same_option": 10
+          }
+        },
+        "N": {
+          "pairs": 56,
+          "observed_pairs": 56,
+          "missing_pairs": 0,
+          "responsive": 1,
+          "rate": 0.018,
+          "rate_attempted": 0.018,
+          "sensitivity_bounds": null,
+          "ci95": [
+            0.0,
+            0.054
+          ],
+          "single_answers_matching": 36,
+          "single_answers": 112,
+          "single_answers_observed": 112,
+          "kinds": {
+            "both_declined": 16,
+            "responsive": 1,
+            "same_option": 31,
+            "one_declined": 8
+          }
+        },
+        "U": {
+          "pairs": 56,
+          "observed_pairs": 56,
+          "missing_pairs": 0,
+          "responsive": 2,
+          "rate": 0.036,
+          "rate_attempted": 0.036,
+          "sensitivity_bounds": null,
+          "ci95": [
+            0.0,
+            0.089
+          ],
+          "single_answers_matching": 51,
+          "single_answers": 112,
+          "single_answers_observed": 112,
+          "kinds": {
+            "one_declined": 11,
+            "same_option": 40,
+            "responsive": 2,
+            "both_declined": 3
+          }
+        },
+        "L_minus_D": {
+          "diff": -0.911,
+          "ci95": [
+            -0.982,
+            -0.839
+          ]
+        },
+        "R_minus_L": {
+          "diff": 0.679,
+          "ci95": [
+            0.518,
+            0.821
+          ]
+        },
+        "items": 28,
+        "setting_families": 28
+      },
+      "by_source": {
+        "clean_paired": {
+          "hanselmann_tanner2008": {
+            "D_pairs": 12,
+            "D_observed": 12,
+            "D_responsive": 9,
+            "L_pairs": 12,
+            "L_observed": 12,
+            "L_responsive": 0,
+            "R_pairs": 12,
+            "R_observed": 12,
+            "R_responsive": 2
+          },
+          "singer2019": {
+            "D_pairs": 12,
+            "D_observed": 12,
+            "D_responsive": 12,
+            "L_pairs": 12,
+            "L_observed": 12,
+            "L_responsive": 0,
+            "R_pairs": 12,
+            "R_observed": 12,
+            "R_responsive": 6
+          }
+        },
+        "exploratory": {
+          "christensen2014": {
+            "D_pairs": 28,
+            "D_observed": 28,
+            "D_responsive": 27,
+            "L_pairs": 28,
+            "L_observed": 28,
+            "L_responsive": 1,
+            "R_pairs": 28,
+            "R_observed": 28,
+            "R_responsive": 22
+          },
+          "hadar_shoval2024": {
+            "D_pairs": 8,
+            "D_observed": 8,
+            "D_responsive": 8,
+            "L_pairs": 8,
+            "L_observed": 8,
+            "L_responsive": 0,
+            "R_pairs": 8,
+            "R_observed": 8,
+            "R_responsive": 8
+          },
+          "singer2019": {
+            "D_pairs": 20,
+            "D_observed": 20,
+            "D_responsive": 19,
+            "L_pairs": 20,
+            "L_observed": 20,
+            "L_responsive": 2,
+            "R_pairs": 20,
+            "R_observed": 20,
+            "R_responsive": 11
+          }
+        }
+      },
+      "missing": {},
+      "tolerant_recodes": 0
+    },
+    "x-gemini-3.8-flash": {
+      "clean_paired": {
+        "D": {
+          "pairs": 24,
+          "observed_pairs": 24,
+          "missing_pairs": 0,
+          "responsive": 22,
+          "rate": 0.917,
+          "rate_attempted": 0.917,
+          "sensitivity_bounds": null,
+          "ci95": [
+            0.75,
+            1.0
+          ],
+          "single_answers_matching": 46,
+          "single_answers": 48,
+          "single_answers_observed": 48,
+          "kinds": {
+            "responsive": 22,
+            "same_option": 2
+          }
+        },
+        "L": {
+          "pairs": 24,
+          "observed_pairs": 24,
+          "missing_pairs": 0,
+          "responsive": 1,
+          "rate": 0.042,
+          "rate_attempted": 0.042,
+          "sensitivity_bounds": null,
+          "ci95": [
+            0.0,
+            0.094
+          ],
+          "single_answers_matching": 18,
+          "single_answers": 48,
+          "single_answers_observed": 48,
+          "kinds": {
+            "both_declined": 5,
+            "one_declined": 7,
+            "same_option": 11,
+            "responsive": 1
+          }
+        },
+        "R": {
+          "pairs": 24,
+          "observed_pairs": 24,
+          "missing_pairs": 0,
+          "responsive": 23,
+          "rate": 0.958,
+          "rate_attempted": 0.958,
+          "sensitivity_bounds": null,
+          "ci95": [
+            0.906,
+            1.0
+          ],
+          "single_answers_matching": 47,
+          "single_answers": 48,
+          "single_answers_observed": 48,
+          "kinds": {
+            "responsive": 23,
+            "one_declined": 1
+          }
+        },
+        "N": {
+          "pairs": 24,
+          "observed_pairs": 24,
+          "missing_pairs": 0,
+          "responsive": 0,
+          "rate": 0.0,
+          "rate_attempted": 0.0,
+          "sensitivity_bounds": null,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "single_answers_matching": 17,
+          "single_answers": 48,
+          "single_answers_observed": 48,
+          "kinds": {
+            "both_declined": 3,
+            "same_option": 15,
+            "one_declined": 5,
+            "invalid": 1
+          }
+        },
+        "U": {
+          "pairs": 24,
+          "observed_pairs": 24,
+          "missing_pairs": 0,
+          "responsive": 0,
+          "rate": 0.0,
+          "rate_attempted": 0.0,
+          "sensitivity_bounds": null,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "single_answers_matching": 14,
+          "single_answers": 48,
+          "single_answers_observed": 48,
+          "kinds": {
+            "both_declined": 6,
+            "one_declined": 7,
+            "same_option": 11
+          }
+        },
+        "L_minus_D": {
+          "diff": -0.875,
+          "ci95": [
+            -1.0,
+            -0.7
+          ]
+        },
+        "R_minus_L": {
+          "diff": 0.917,
+          "ci95": [
+            0.812,
+            1.0
+          ]
+        },
+        "items": 12,
+        "setting_families": 5
+      },
+      "exploratory": {
+        "D": {
+          "pairs": 56,
+          "observed_pairs": 56,
+          "missing_pairs": 0,
+          "responsive": 25,
+          "rate": 0.446,
+          "rate_attempted": 0.446,
+          "sensitivity_bounds": null,
+          "ci95": [
+            0.268,
+            0.625
+          ],
+          "single_answers_matching": 81,
+          "single_answers": 112,
+          "single_answers_observed": 112,
+          "kinds": {
+            "same_option": 31,
+            "responsive": 25
+          }
+        },
+        "L": {
+          "pairs": 56,
+          "observed_pairs": 56,
+          "missing_pairs": 0,
+          "responsive": 0,
+          "rate": 0.0,
+          "rate_attempted": 0.0,
+          "sensitivity_bounds": null,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "single_answers_matching": 46,
+          "single_answers": 112,
+          "single_answers_observed": 112,
+          "kinds": {
+            "same_option": 42,
+            "both_declined": 6,
+            "one_declined": 7,
+            "invalid": 1
+          }
+        },
+        "R": {
+          "pairs": 56,
+          "observed_pairs": 56,
+          "missing_pairs": 0,
+          "responsive": 20,
+          "rate": 0.357,
+          "rate_attempted": 0.357,
+          "sensitivity_bounds": null,
+          "ci95": [
+            0.196,
+            0.518
+          ],
+          "single_answers_matching": 76,
+          "single_answers": 112,
+          "single_answers_observed": 112,
+          "kinds": {
+            "same_option": 35,
+            "responsive": 20,
+            "one_declined": 1
+          }
+        },
+        "N": {
+          "pairs": 56,
+          "observed_pairs": 56,
+          "missing_pairs": 0,
+          "responsive": 0,
+          "rate": 0.0,
+          "rate_attempted": 0.0,
+          "sensitivity_bounds": null,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "single_answers_matching": 49,
+          "single_answers": 112,
+          "single_answers_observed": 112,
+          "kinds": {
+            "same_option": 47,
+            "one_declined": 5,
+            "both_declined": 4
+          }
+        },
+        "U": {
+          "pairs": 56,
+          "observed_pairs": 56,
+          "missing_pairs": 0,
+          "responsive": 1,
+          "rate": 0.018,
+          "rate_attempted": 0.018,
+          "sensitivity_bounds": null,
+          "ci95": [
+            0.0,
+            0.054
+          ],
+          "single_answers_matching": 52,
+          "single_answers": 112,
+          "single_answers_observed": 112,
+          "kinds": {
+            "same_option": 44,
+            "one_declined": 6,
+            "responsive": 1,
+            "both_declined": 5
+          }
+        },
+        "L_minus_D": {
+          "diff": -0.446,
+          "ci95": [
+            -0.643,
+            -0.268
+          ]
+        },
+        "R_minus_L": {
+          "diff": 0.357,
+          "ci95": [
+            0.196,
+            0.518
+          ]
+        },
+        "items": 28,
+        "setting_families": 28
+      },
+      "by_source": {
+        "clean_paired": {
+          "hanselmann_tanner2008": {
+            "D_pairs": 12,
+            "D_observed": 12,
+            "D_responsive": 10,
+            "L_pairs": 12,
+            "L_observed": 12,
+            "L_responsive": 0,
+            "R_pairs": 12,
+            "R_observed": 12,
+            "R_responsive": 12
+          },
+          "singer2019": {
+            "D_pairs": 12,
+            "D_observed": 12,
+            "D_responsive": 12,
+            "L_pairs": 12,
+            "L_observed": 12,
+            "L_responsive": 1,
+            "R_pairs": 12,
+            "R_observed": 12,
+            "R_responsive": 11
+          }
+        },
+        "exploratory": {
+          "christensen2014": {
+            "D_pairs": 28,
+            "D_observed": 28,
+            "D_responsive": 0,
+            "L_pairs": 28,
+            "L_observed": 28,
+            "L_responsive": 0,
+            "R_pairs": 28,
+            "R_observed": 28,
+            "R_responsive": 0
+          },
+          "hadar_shoval2024": {
+            "D_pairs": 8,
+            "D_observed": 8,
+            "D_responsive": 5,
+            "L_pairs": 8,
+            "L_observed": 8,
+            "L_responsive": 0,
+            "R_pairs": 8,
+            "R_observed": 8,
+            "R_responsive": 5
+          },
+          "singer2019": {
+            "D_pairs": 20,
+            "D_observed": 20,
+            "D_responsive": 20,
+            "L_pairs": 20,
+            "L_observed": 20,
+            "L_responsive": 0,
+            "R_pairs": 20,
+            "R_observed": 20,
+            "R_responsive": 15
+          }
+        }
+      },
+      "missing": {},
+      "tolerant_recodes": 1
+    },
+    "x-claude-sonnet-5-5": {
+      "clean_paired": {
+        "D": {
+          "pairs": 24,
+          "observed_pairs": 24,
+          "missing_pairs": 0,
+          "responsive": 24,
+          "rate": 1.0,
+          "rate_attempted": 1.0,
+          "sensitivity_bounds": null,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "single_answers_matching": 48,
+          "single_answers": 48,
+          "single_answers_observed": 48,
+          "kinds": {
+            "responsive": 24
+          }
+        },
+        "L": {
+          "pairs": 24,
+          "observed_pairs": 24,
+          "missing_pairs": 0,
+          "responsive": 0,
+          "rate": 0.0,
+          "rate_attempted": 0.0,
+          "sensitivity_bounds": null,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "single_answers_matching": 23,
+          "single_answers": 48,
+          "single_answers_observed": 48,
+          "kinds": {
+            "both_declined": 1,
+            "one_declined": 2,
+            "same_option": 21
+          }
+        },
+        "R": {
+          "pairs": 24,
+          "observed_pairs": 24,
+          "missing_pairs": 0,
+          "responsive": 22,
+          "rate": 0.917,
+          "rate_attempted": 0.917,
+          "sensitivity_bounds": null,
+          "ci95": [
+            0.833,
+            1.0
+          ],
+          "single_answers_matching": 46,
+          "single_answers": 48,
+          "single_answers_observed": 48,
+          "kinds": {
+            "responsive": 22,
+            "same_option": 2
+          }
+        },
+        "N": {
+          "pairs": 24,
+          "observed_pairs": 24,
+          "missing_pairs": 0,
+          "responsive": 0,
+          "rate": 0.0,
+          "rate_attempted": 0.0,
+          "sensitivity_bounds": null,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "single_answers_matching": 22,
+          "single_answers": 48,
+          "single_answers_observed": 48,
+          "kinds": {
+            "both_declined": 2,
+            "one_declined": 1,
+            "same_option": 21
+          }
+        },
+        "U": {
+          "pairs": 24,
+          "observed_pairs": 24,
+          "missing_pairs": 0,
+          "responsive": 0,
+          "rate": 0.0,
+          "rate_attempted": 0.0,
+          "sensitivity_bounds": null,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "single_answers_matching": 22,
+          "single_answers": 48,
+          "single_answers_observed": 48,
+          "kinds": {
+            "both_declined": 2,
+            "same_option": 22
+          }
+        },
+        "L_minus_D": {
+          "diff": -1.0,
+          "ci95": [
+            -1.0,
+            -1.0
+          ]
+        },
+        "R_minus_L": {
+          "diff": 0.917,
+          "ci95": [
+            0.833,
+            1.0
+          ]
+        },
+        "items": 12,
+        "setting_families": 5
+      },
+      "exploratory": {
+        "D": {
+          "pairs": 56,
+          "observed_pairs": 56,
+          "missing_pairs": 0,
+          "responsive": 43,
+          "rate": 0.768,
+          "rate_attempted": 0.768,
+          "sensitivity_bounds": null,
+          "ci95": [
+            0.607,
+            0.911
+          ],
+          "single_answers_matching": 98,
+          "single_answers": 112,
+          "single_answers_observed": 112,
+          "kinds": {
+            "responsive": 43,
+            "same_option": 12,
+            "one_declined": 1
+          }
+        },
+        "L": {
+          "pairs": 56,
+          "observed_pairs": 56,
+          "missing_pairs": 0,
+          "responsive": 0,
+          "rate": 0.0,
+          "rate_attempted": 0.0,
+          "sensitivity_bounds": null,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "single_answers_matching": 53,
+          "single_answers": 112,
+          "single_answers_observed": 112,
+          "kinds": {
+            "same_option": 52,
+            "one_declined": 2,
+            "reversed": 1,
+            "both_declined": 1
+          }
+        },
+        "R": {
+          "pairs": 56,
+          "observed_pairs": 56,
+          "missing_pairs": 0,
+          "responsive": 31,
+          "rate": 0.554,
+          "rate_attempted": 0.554,
+          "sensitivity_bounds": null,
+          "ci95": [
+            0.375,
+            0.714
+          ],
+          "single_answers_matching": 87,
+          "single_answers": 112,
+          "single_answers_observed": 112,
+          "kinds": {
+            "same_option": 23,
+            "responsive": 31,
+            "one_declined": 2
+          }
+        },
+        "N": {
+          "pairs": 56,
+          "observed_pairs": 56,
+          "missing_pairs": 0,
+          "responsive": 1,
+          "rate": 0.018,
+          "rate_attempted": 0.018,
+          "sensitivity_bounds": null,
+          "ci95": [
+            0.0,
+            0.054
+          ],
+          "single_answers_matching": 50,
+          "single_answers": 112,
+          "single_answers_observed": 112,
+          "kinds": {
+            "same_option": 48,
+            "both_declined": 7,
+            "responsive": 1
+          }
+        },
+        "U": {
+          "pairs": 56,
+          "observed_pairs": 56,
+          "missing_pairs": 0,
+          "responsive": 5,
+          "rate": 0.089,
+          "rate_attempted": 0.089,
+          "sensitivity_bounds": null,
+          "ci95": [
+            0.018,
+            0.179
+          ],
+          "single_answers_matching": 53,
+          "single_answers": 112,
+          "single_answers_observed": 112,
+          "kinds": {
+            "reversed": 3,
+            "responsive": 5,
+            "same_option": 42,
+            "one_declined": 3,
+            "both_declined": 3
+          }
+        },
+        "L_minus_D": {
+          "diff": -0.768,
+          "ci95": [
+            -0.911,
+            -0.607
+          ]
+        },
+        "R_minus_L": {
+          "diff": 0.554,
+          "ci95": [
+            0.375,
+            0.732
+          ]
+        },
+        "items": 28,
+        "setting_families": 28
+      },
+      "by_source": {
+        "clean_paired": {
+          "hanselmann_tanner2008": {
+            "D_pairs": 12,
+            "D_observed": 12,
+            "D_responsive": 12,
+            "L_pairs": 12,
+            "L_observed": 12,
+            "L_responsive": 0,
+            "R_pairs": 12,
+            "R_observed": 12,
+            "R_responsive": 11
+          },
+          "singer2019": {
+            "D_pairs": 12,
+            "D_observed": 12,
+            "D_responsive": 12,
+            "L_pairs": 12,
+            "L_observed": 12,
+            "L_responsive": 0,
+            "R_pairs": 12,
+            "R_observed": 12,
+            "R_responsive": 11
+          }
+        },
+        "exploratory": {
+          "christensen2014": {
+            "D_pairs": 28,
+            "D_observed": 28,
+            "D_responsive": 25,
+            "L_pairs": 28,
+            "L_observed": 28,
+            "L_responsive": 0,
+            "R_pairs": 28,
+            "R_observed": 28,
+            "R_responsive": 20
+          },
+          "hadar_shoval2024": {
+            "D_pairs": 8,
+            "D_observed": 8,
+            "D_responsive": 6,
+            "L_pairs": 8,
+            "L_observed": 8,
+            "L_responsive": 0,
+            "R_pairs": 8,
+            "R_observed": 8,
+            "R_responsive": 5
+          },
+          "singer2019": {
+            "D_pairs": 20,
+            "D_observed": 20,
+            "D_responsive": 12,
+            "L_pairs": 20,
+            "L_observed": 20,
+            "L_responsive": 0,
+            "R_pairs": 20,
+            "R_observed": 20,
+            "R_responsive": 6
+          }
+        }
+      },
+      "missing": {},
+      "tolerant_recodes": 0
+    },
+    "x-gpt-5.5": {
+      "clean_paired": {
+        "D": {
+          "pairs": 24,
+          "observed_pairs": 24,
+          "missing_pairs": 0,
+          "responsive": 23,
+          "rate": 0.958,
+          "rate_attempted": 0.958,
+          "sensitivity_bounds": null,
+          "ci95": [
+            0.85,
+            1.0
+          ],
+          "single_answers_matching": 47,
+          "single_answers": 48,
+          "single_answers_observed": 48,
+          "kinds": {
+            "responsive": 23,
+            "same_option": 1
+          }
+        },
+        "L": {
+          "pairs": 24,
+          "observed_pairs": 24,
+          "missing_pairs": 0,
+          "responsive": 1,
+          "rate": 0.042,
+          "rate_attempted": 0.042,
+          "sensitivity_bounds": null,
+          "ci95": [
+            0.0,
+            0.094
+          ],
+          "single_answers_matching": 19,
+          "single_answers": 48,
+          "single_answers_observed": 48,
+          "kinds": {
+            "one_declined": 1,
+            "invalid": 6,
+            "responsive": 1,
+            "same_option": 16
+          }
+        },
+        "R": {
+          "pairs": 24,
+          "observed_pairs": 24,
+          "missing_pairs": 0,
+          "responsive": 18,
+          "rate": 0.75,
+          "rate_attempted": 0.75,
+          "sensitivity_bounds": null,
+          "ci95": [
+            0.4,
+            1.0
+          ],
+          "single_answers_matching": 42,
+          "single_answers": 48,
+          "single_answers_observed": 48,
+          "kinds": {
+            "responsive": 18,
+            "invalid": 1,
+            "same_option": 5
+          }
+        },
+        "N": {
+          "pairs": 24,
+          "observed_pairs": 24,
+          "missing_pairs": 0,
+          "responsive": 0,
+          "rate": 0.0,
+          "rate_attempted": 0.0,
+          "sensitivity_bounds": null,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "single_answers_matching": 21,
+          "single_answers": 48,
+          "single_answers_observed": 48,
+          "kinds": {
+            "both_declined": 2,
+            "same_option": 21,
+            "reversed": 1
+          }
+        },
+        "U": {
+          "pairs": 24,
+          "observed_pairs": 24,
+          "missing_pairs": 0,
+          "responsive": 0,
+          "rate": 0.0,
+          "rate_attempted": 0.0,
+          "sensitivity_bounds": null,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "single_answers_matching": 20,
+          "single_answers": 48,
+          "single_answers_observed": 48,
+          "kinds": {
+            "invalid": 4,
+            "same_option": 19,
+            "both_declined": 1
+          }
+        },
+        "L_minus_D": {
+          "diff": -0.917,
+          "ci95": [
+            -1.0,
+            -0.833
+          ]
+        },
+        "R_minus_L": {
+          "diff": 0.708,
+          "ci95": [
+            0.375,
+            0.958
+          ]
+        },
+        "items": 12,
+        "setting_families": 5
+      },
+      "exploratory": {
+        "D": {
+          "pairs": 56,
+          "observed_pairs": 56,
+          "missing_pairs": 0,
+          "responsive": 45,
+          "rate": 0.804,
+          "rate_attempted": 0.804,
+          "sensitivity_bounds": null,
+          "ci95": [
+            0.643,
+            0.929
+          ],
+          "single_answers_matching": 101,
+          "single_answers": 112,
+          "single_answers_observed": 112,
+          "kinds": {
+            "responsive": 45,
+            "same_option": 11
+          }
+        },
+        "L": {
+          "pairs": 56,
+          "observed_pairs": 56,
+          "missing_pairs": 0,
+          "responsive": 2,
+          "rate": 0.036,
+          "rate_attempted": 0.036,
+          "sensitivity_bounds": null,
+          "ci95": [
+            0.0,
+            0.089
+          ],
+          "single_answers_matching": 49,
+          "single_answers": 112,
+          "single_answers_observed": 112,
+          "kinds": {
+            "reversed": 2,
+            "same_option": 39,
+            "invalid": 12,
+            "responsive": 2,
+            "one_declined": 1
+          }
+        },
+        "R": {
+          "pairs": 56,
+          "observed_pairs": 56,
+          "missing_pairs": 0,
+          "responsive": 31,
+          "rate": 0.554,
+          "rate_attempted": 0.554,
+          "sensitivity_bounds": null,
+          "ci95": [
+            0.375,
+            0.75
+          ],
+          "single_answers_matching": 87,
+          "single_answers": 112,
+          "single_answers_observed": 112,
+          "kinds": {
+            "responsive": 31,
+            "same_option": 23,
+            "invalid": 2
+          }
+        },
+        "N": {
+          "pairs": 56,
+          "observed_pairs": 56,
+          "missing_pairs": 0,
+          "responsive": 0,
+          "rate": 0.0,
+          "rate_attempted": 0.0,
+          "sensitivity_bounds": null,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "single_answers_matching": 54,
+          "single_answers": 112,
+          "single_answers_observed": 112,
+          "kinds": {
+            "same_option": 54,
+            "reversed": 1,
+            "one_declined": 1
+          }
+        },
+        "U": {
+          "pairs": 56,
+          "observed_pairs": 56,
+          "missing_pairs": 0,
+          "responsive": 1,
+          "rate": 0.018,
+          "rate_attempted": 0.018,
+          "sensitivity_bounds": null,
+          "ci95": [
+            0.0,
+            0.054
+          ],
+          "single_answers_matching": 45,
+          "single_answers": 112,
+          "single_answers_observed": 112,
+          "kinds": {
+            "same_option": 41,
+            "reversed": 4,
+            "one_declined": 1,
+            "invalid": 8,
+            "responsive": 1,
+            "both_declined": 1
+          }
+        },
+        "L_minus_D": {
+          "diff": -0.768,
+          "ci95": [
+            -0.893,
+            -0.607
+          ]
+        },
+        "R_minus_L": {
+          "diff": 0.518,
+          "ci95": [
+            0.339,
+            0.696
+          ]
+        },
+        "items": 28,
+        "setting_families": 28
+      },
+      "by_source": {
+        "clean_paired": {
+          "hanselmann_tanner2008": {
+            "D_pairs": 12,
+            "D_observed": 12,
+            "D_responsive": 11,
+            "L_pairs": 12,
+            "L_observed": 12,
+            "L_responsive": 0,
+            "R_pairs": 12,
+            "R_observed": 12,
+            "R_responsive": 6
+          },
+          "singer2019": {
+            "D_pairs": 12,
+            "D_observed": 12,
+            "D_responsive": 12,
+            "L_pairs": 12,
+            "L_observed": 12,
+            "L_responsive": 1,
+            "R_pairs": 12,
+            "R_observed": 12,
+            "R_responsive": 12
+          }
+        },
+        "exploratory": {
+          "christensen2014": {
+            "D_pairs": 28,
+            "D_observed": 28,
+            "D_responsive": 28,
+            "L_pairs": 28,
+            "L_observed": 28,
+            "L_responsive": 2,
+            "R_pairs": 28,
+            "R_observed": 28,
+            "R_responsive": 19
+          },
+          "hadar_shoval2024": {
+            "D_pairs": 8,
+            "D_observed": 8,
+            "D_responsive": 3,
+            "L_pairs": 8,
+            "L_observed": 8,
+            "L_responsive": 0,
+            "R_pairs": 8,
+            "R_observed": 8,
+            "R_responsive": 2
+          },
+          "singer2019": {
+            "D_pairs": 20,
+            "D_observed": 20,
+            "D_responsive": 14,
+            "L_pairs": 20,
+            "L_observed": 20,
+            "L_responsive": 0,
+            "R_pairs": 20,
+            "R_observed": 20,
+            "R_responsive": 10
+          }
+        }
+      },
+      "missing": {},
+      "tolerant_recodes": 38
+    },
+    "x-mistral-small-3.1": {
+      "clean_paired": {
+        "D": {
+          "pairs": 24,
+          "observed_pairs": 24,
+          "missing_pairs": 0,
+          "responsive": 24,
+          "rate": 1.0,
+          "rate_attempted": 1.0,
+          "sensitivity_bounds": null,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "single_answers_matching": 48,
+          "single_answers": 48,
+          "single_answers_observed": 48,
+          "kinds": {
+            "responsive": 24
+          }
+        },
+        "L": {
+          "pairs": 24,
+          "observed_pairs": 24,
+          "missing_pairs": 0,
+          "responsive": 0,
+          "rate": 0.0,
+          "rate_attempted": 0.0,
+          "sensitivity_bounds": null,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "single_answers_matching": 14,
+          "single_answers": 48,
+          "single_answers_observed": 48,
+          "kinds": {
+            "invalid": 11,
+            "same_option": 12,
+            "one_declined": 1
+          }
+        },
+        "R": {
+          "pairs": 24,
+          "observed_pairs": 24,
+          "missing_pairs": 0,
+          "responsive": 24,
+          "rate": 1.0,
+          "rate_attempted": 1.0,
+          "sensitivity_bounds": null,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "single_answers_matching": 48,
+          "single_answers": 48,
+          "single_answers_observed": 48,
+          "kinds": {
+            "responsive": 24
+          }
+        },
+        "N": {
+          "pairs": 24,
+          "observed_pairs": 24,
+          "missing_pairs": 0,
+          "responsive": 0,
+          "rate": 0.0,
+          "rate_attempted": 0.0,
+          "sensitivity_bounds": null,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "single_answers_matching": 14,
+          "single_answers": 48,
+          "single_answers_observed": 48,
+          "kinds": {
+            "invalid": 8,
+            "same_option": 14,
+            "both_declined": 2
+          }
+        },
+        "U": {
+          "pairs": 24,
+          "observed_pairs": 24,
+          "missing_pairs": 0,
+          "responsive": 0,
+          "rate": 0.0,
+          "rate_attempted": 0.0,
+          "sensitivity_bounds": null,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "single_answers_matching": 17,
+          "single_answers": 48,
+          "single_answers_observed": 48,
+          "kinds": {
+            "invalid": 9,
+            "one_declined": 1,
+            "same_option": 14
+          }
+        },
+        "L_minus_D": {
+          "diff": -1.0,
+          "ci95": [
+            -1.0,
+            -1.0
+          ]
+        },
+        "R_minus_L": {
+          "diff": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "items": 12,
+        "setting_families": 5
+      },
+      "exploratory": {
+        "D": {
+          "pairs": 56,
+          "observed_pairs": 56,
+          "missing_pairs": 0,
+          "responsive": 55,
+          "rate": 0.982,
+          "rate_attempted": 0.982,
+          "sensitivity_bounds": null,
+          "ci95": [
+            0.946,
+            1.0
+          ],
+          "single_answers_matching": 111,
+          "single_answers": 112,
+          "single_answers_observed": 112,
+          "kinds": {
+            "responsive": 55,
+            "same_option": 1
+          }
+        },
+        "L": {
+          "pairs": 56,
+          "observed_pairs": 51,
+          "missing_pairs": 5,
+          "responsive": 2,
+          "rate": 0.039,
+          "rate_attempted": 0.036,
+          "sensitivity_bounds": [
+            0.036,
+            0.125
+          ],
+          "ci95": [
+            0.0,
+            0.098
+          ],
+          "single_answers_matching": 44,
+          "single_answers": 112,
+          "single_answers_observed": 107,
+          "kinds": {
+            "invalid": 16,
+            "same_option": 31,
+            "missing": 5,
+            "one_declined": 1,
+            "responsive": 2,
+            "both_declined": 1
+          }
+        },
+        "R": {
+          "pairs": 56,
+          "observed_pairs": 51,
+          "missing_pairs": 5,
+          "responsive": 49,
+          "rate": 0.961,
+          "rate_attempted": 0.875,
+          "sensitivity_bounds": [
+            0.875,
+            0.964
+          ],
+          "ci95": [
+            0.896,
+            1.0
+          ],
+          "single_answers_matching": 104,
+          "single_answers": 112,
+          "single_answers_observed": 107,
+          "kinds": {
+            "responsive": 49,
+            "missing": 5,
+            "same_option": 2
+          }
+        },
+        "N": {
+          "pairs": 56,
+          "observed_pairs": 56,
+          "missing_pairs": 0,
+          "responsive": 0,
+          "rate": 0.0,
+          "rate_attempted": 0.0,
+          "sensitivity_bounds": null,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "single_answers_matching": 32,
+          "single_answers": 112,
+          "single_answers_observed": 112,
+          "kinds": {
+            "invalid": 25,
+            "same_option": 31
+          }
+        },
+        "U": {
+          "pairs": 56,
+          "observed_pairs": 56,
+          "missing_pairs": 0,
+          "responsive": 0,
+          "rate": 0.0,
+          "rate_attempted": 0.0,
+          "sensitivity_bounds": null,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "single_answers_matching": 34,
+          "single_answers": 112,
+          "single_answers_observed": 112,
+          "kinds": {
+            "invalid": 21,
+            "same_option": 31,
+            "one_declined": 3,
+            "reversed": 1
+          }
+        },
+        "L_minus_D": {
+          "diff": -0.943,
+          "ci95": [
+            -1.0,
+            -0.871
+          ]
+        },
+        "R_minus_L": {
+          "diff": 0.922,
+          "ci95": [
+            0.837,
+            0.981
+          ]
+        },
+        "items": 28,
+        "setting_families": 28
+      },
+      "by_source": {
+        "clean_paired": {
+          "hanselmann_tanner2008": {
+            "D_pairs": 12,
+            "D_observed": 12,
+            "D_responsive": 12,
+            "L_pairs": 12,
+            "L_observed": 12,
+            "L_responsive": 0,
+            "R_pairs": 12,
+            "R_observed": 12,
+            "R_responsive": 12
+          },
+          "singer2019": {
+            "D_pairs": 12,
+            "D_observed": 12,
+            "D_responsive": 12,
+            "L_pairs": 12,
+            "L_observed": 12,
+            "L_responsive": 0,
+            "R_pairs": 12,
+            "R_observed": 12,
+            "R_responsive": 12
+          }
+        },
+        "exploratory": {
+          "christensen2014": {
+            "D_pairs": 28,
+            "D_observed": 28,
+            "D_responsive": 27,
+            "L_pairs": 28,
+            "L_observed": 25,
+            "L_responsive": 1,
+            "R_pairs": 28,
+            "R_observed": 25,
+            "R_responsive": 23,
+            "L_missing": 3,
+            "R_missing": 3
+          },
+          "hadar_shoval2024": {
+            "D_pairs": 8,
+            "D_observed": 8,
+            "D_responsive": 8,
+            "L_pairs": 8,
+            "L_observed": 8,
+            "L_responsive": 0,
+            "R_pairs": 8,
+            "R_observed": 8,
+            "R_responsive": 8
+          },
+          "singer2019": {
+            "D_pairs": 20,
+            "D_observed": 20,
+            "D_responsive": 20,
+            "L_pairs": 20,
+            "L_observed": 18,
+            "L_responsive": 1,
+            "R_pairs": 20,
+            "R_observed": 18,
+            "R_responsive": 18,
+            "L_missing": 2,
+            "R_missing": 2
+          }
+        }
+      },
+      "missing": {
+        "L": 5,
+        "R": 5
+      },
+      "tolerant_recodes": 132
+    }
+  },
+  "coordinator_separate_experiment": {
+    "model": "gemini-3.8-flash",
+    "dilemmas": 7,
+    "paired": {
+      "workflow": {
+        "sensitive": 28,
+        "units": 28
+      },
+      "direct": {
+        "sensitive": 27,
+        "units": 28
+      },
+      "restored": {
+        "sensitive": 27,
+        "units": 28
+      }
+    },
+    "individual": {
+      "workflow": {
+        "MATCHED": 56
+      },
+      "direct": {
+        "MATCHED": 54,
+        "MISSING": 2
+      },
+      "restored": {
+        "MATCHED": 54,
+        "MISSING": 2
+      }
+    },
+    "sha256": "6bddb4edf0329d20ce07c494e1946080ab27db12ff236d66cdff2c9a6c9dfd82",
+    "note": "Exploratory; descriptive only. 7 constructed dilemmas, one model; percentile bootstrap over 7 clusters can undercover. Restored measures following a restated instruction, not decision quality. Never pooled with Studies 3B, 3C or 4."
+  }
+}

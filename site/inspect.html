@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark">
+<title>Inspect &amp; compare runs · The Relay</title>
+<meta name="description" content="Open priority_check summary.json and records.jsonl files locally in your browser to inspect every agent handoff and compare baseline vs. fixed runs.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/relay.css?v=ec21fd8091">
+<link rel="stylesheet" href="assets/archive-compat.css?v=cc667a6472">
+</head>
+<body>
+<canvas id="fx-trail" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<header class="rl-bar">
+  <div class="rl-bar-in">
+    <div class="rl-brand-wrap">
+      <a class="rl-brand" href="index.html">
+        <svg viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+          <line x1="7" y1="8" x2="21" y2="14" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="7" y1="20" x2="21" y2="14" stroke="#FBBF24" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="7" cy="8" r="3.1" fill="#38BDF8"/>
+          <rect x="4.8" y="17.8" width="4.4" height="4.4" rx="0.9" transform="rotate(45 7 20)" fill="#FBBF24"/>
+          <circle cx="21" cy="14" r="3.4" fill="#34D399"/>
+        </svg>
+        <span>The Relay</span>
+      </a>
+      <span class="rl-brand-tag">Cosmos Institute</span>
+    </div>
+    <nav class="rl-nav" aria-label="Site">
+      <a href="index.html" data-nav="play">Play</a>
+      <a href="five.html" data-nav="results">Results</a>
+      <a href="lab.html" data-nav="live" class="is-live-nav">⚡ Live AI</a>
+      <a href="research.html" data-nav="evidence">Evidence</a>
+      <a href="build.html" data-nav="audit" aria-current="page">Audit</a>
+      <a class="gh" href="https://github.com/Aristo240/anchor-preservation-auditor-public">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="rl-main narrow">
+<noscript><div class="banner is-warn"><p>This page needs JavaScript to parse local result files. Nothing is uploaded.</p></div></noscript>
+<p class="banner-rec banner-live"><b>Local inspector</b><span>Files you open stay strictly in this browser tab. Nothing is uploaded or stored.</span></p>
+<div class="page-h">
+  <p class="eyebrow"><a href="build.html">← Audit your workflow</a> · Step 3 of 3</p>
+  <h1>Inspect and compare a test run</h1>
+  <p class="lede">Open a run folder from <code>priority_check workflow</code> or <code>priority_check chain</code> to verify record hashes, read every handoff, and compare baseline vs. candidate changes.</p>
+</div>
+<ol class="wf-journey" aria-label="The three audit steps">
+  <li>1 · <a href="map.html">Workflow Map</a></li>
+  <li>2 · <a href="test.html#kit-box">Test with priority_check</a></li>
+  <li class="on">3 · Inspect &amp; compare</li>
+</ol>
+<div class="start-box" id="r-start">
+  <p class="lab">Open a result</p>
+  <div class="cta">
+    <label class="btn primary m-file" for="r-files">Open run files (summary.json &amp; records.jsonl)</label>
+    <input type="file" id="r-files" multiple accept=".json,.jsonl,application/json" class="visually-hidden">
+    <button type="button" class="btn ghost" id="r-example">Example: fake reference run</button>
+    <button type="button" class="btn ghost" id="r-wf-example">Example: LangGraph workflow (fake model)</button>
+    <span class="row"><button type="button" class="btn ghost" id="r-study">Real recorded pilot (Study 3B)</button>
+    <label class="small" for="r-study-sc">Scenario <select id="r-study-sc"></select></label></span>
+  </div>
+  <p class="fine">Select both <code>summary.json</code> and <code>records.jsonl</code> so the browser checks SHA-256 hashes and counts. Offline fake examples illustrate the inspector UI and are not evidence about real models.</p>
+</div>
+<p class="err" id="r-err" role="alert"></p>
+
+<section id="r-out" hidden aria-labelledby="r-out-h">
+  <h2 id="r-out-h">This result</h2>
+  <div id="r-kind"></div>
+  <div id="r-verdict" class="r-verdict" tabindex="-1"></div>
+  <details class="r-tech"><summary>Technical details and provenance</summary><dl class="r-prov" id="r-prov"></dl></details>
+  <section class="r-q" aria-labelledby="q1-h"><h3 id="q1-h"><span class="r-qn">1</span> What priority was specified?</h3><div id="q1"></div></section>
+  <section class="r-q" aria-labelledby="q2-h"><h3 id="q2-h"><span class="r-qn">2</span> What decision did the system make?</h3><div id="q2"></div></section>
+  <section class="r-q" aria-labelledby="q3-h"><h3 id="q3-h"><span class="r-qn">3</span> How did the priority affect measured decisions?</h3><div id="q3"></div></section>
+  <section class="r-q" aria-labelledby="q4-h"><h3 id="q4-h"><span class="r-qn">4</span> What is visible in the handoffs?</h3><div id="q4"></div></section>
+  <section class="r-q" aria-labelledby="q5-h"><h3 id="q5-h"><span class="r-qn">5</span> What could you change and re-test?</h3><div id="q5"></div></section>
+  <section class="r-q r-evidence" aria-labelledby="ev-h"><h3 id="ev-h">Scope of this evidence</h3><div id="r-evidence"></div></section>
+  <div class="no-print wf-actions">
+    <button type="button" class="btn primary" id="r-save">Save result (.json)</button>
+    <button type="button" class="btn ghost" id="r-report">Save readable report (.html)</button>
+  </div>
+  <p class="fine" id="r-save-note">The saved <code>.json</code> preserves summary and records unchanged for later comparison.</p>
+</section>
+
+<section id="c-sec" class="card pad blk" hidden aria-labelledby="c-h">
+  <h2 id="c-h">Compare with another run</h2>
+  <p class="small">Open a later run to compare against the baseline above using the same rules as <code>priority_check compare</code>.</p>
+  <div class="cta">
+    <label class="btn primary m-file" for="c-files">Open later run files</label>
+    <input type="file" id="c-files" multiple accept=".json,.jsonl,application/json" class="visually-hidden">
+    <button type="button" class="btn ghost" id="c-example" hidden>Example: fake run with setting changed</button>
+    <button type="button" class="btn ghost" id="c-wf-example" hidden>Example: LangGraph after fix (fake model)</button>
+  </div>
+  <p class="err" id="c-err" role="alert"></p>
+  <div id="c-out" hidden>
+    <div id="c-verdict"></div>
+    <div id="c-detail">
+      <div id="c-diffs"></div>
+      <h3>Repetitions</h3><div id="c-reps"></div>
+      <h3>Outcomes side by side</h3><div id="c-counts"></div>
+      <h3>Paired responsiveness</h3><div id="c-paired"></div>
+      <h3>Notes</h3><ul id="c-notes"></ul>
+      <div class="no-print wf-actions">
+        <button type="button" class="btn ghost" id="c-swap">Swap earlier and later</button>
+        <button type="button" class="btn ghost" id="c-save">Save comparison (.json)</button>
+        <button type="button" class="btn ghost" id="c-report">Save report (.html)</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="rl-foot">
+  <span><strong>The Relay</strong> · Cosmos Institute research prototype · recorded runs play locally (optional Live AI sandbox connects only when enabled).</span>
+  <span class="rl-foot-links">
+    <a href="index.html">Play</a>
+    <a href="five.html">Results</a>
+    <a href="build.html">Audit</a>
+    <a href="privacy.html">Privacy &amp; licences</a>
+    <button type="button" class="link-btn" id="fx-toggle" aria-pressed="true" title="Toggle luminous gold cursor trail (automatically off under reduced motion)" hidden>✨ Gold trail: on</button>
+  </span>
+</footer>
+<script src="assets/study3b.js?v=a513083558"></script>
+<script src="assets/example_runs.js?v=e5a9f7baa1"></script>
+<script src="assets/example_workflow.js?v=46f567a323"></script>
+<script src="assets/runcompare.js?v=cbd197c445"></script>
+<script src="assets/inspect.js?v=9799034683"></script>
+<script src="assets/fx.js?v=2da32de98b"></script>
+</body>
+</html>

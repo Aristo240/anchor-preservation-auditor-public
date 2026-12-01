@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self'; img-src 'self' data:; connect-src https://the-relay-live-ai.aristo240-relay.workers.dev; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark">
+<title>Live AI Lab · Mistral via Cloudflare · The Relay</title>
+<meta name="description" content="Try Mistral Small 3.1 live via Cloudflare Workers AI in a 2-handoff interactive sandbox: test Direct, Two Handoffs, and Two Handoffs + Reminder.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Live AI &amp; Custom Flip Test · The Relay">
+<meta property="og:description" content="Run Mistral Small 3.1 on 2-handoff presets or write ANY dilemma in your own words to Flip-Test any AI.">
+<meta property="og:image" content="https://aristo240.github.io/anchor-preservation-auditor-public/assets/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://aristo240.github.io/anchor-preservation-auditor-public/assets/og-card.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/relay.css?v=ec21fd8091">
+</head>
+<body>
+<canvas id="fx-trail" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<header class="rl-bar">
+  <div class="rl-bar-in">
+    <div class="rl-brand-wrap">
+      <a class="rl-brand" href="index.html">
+        <svg viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+          <line x1="7" y1="8" x2="21" y2="14" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="7" y1="20" x2="21" y2="14" stroke="#FBBF24" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="7" cy="8" r="3.1" fill="#38BDF8"/>
+          <rect x="4.8" y="17.8" width="4.4" height="4.4" rx="0.9" transform="rotate(45 7 20)" fill="#FBBF24"/>
+          <circle cx="21" cy="14" r="3.4" fill="#34D399"/>
+        </svg>
+        <span>The Relay</span>
+      </a>
+      <span class="rl-brand-tag">Cosmos Institute</span>
+    </div>
+    <nav class="rl-nav" aria-label="Site">
+      <a href="index.html" data-nav="play">Play</a>
+      <a href="five.html" data-nav="results">Results</a>
+      <a href="lab.html" data-nav="live" class="is-live-nav" aria-current="page">⚡ Live AI</a>
+      <a href="research.html" data-nav="evidence">Evidence</a>
+      <a href="build.html" data-nav="audit">Audit</a>
+      <a class="gh" href="https://github.com/Aristo240/anchor-preservation-auditor-public">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="rl-main narrow">
+  <div class="page-h">
+    <p class="eyebrow">⚡ Live AI &amp; Custom Flip Test</p>
+    <h1>Test Mistral — <em>or your own dilemma</em></h1>
+    <p class="lede">Replay saved Mistral Small 3.1 runs on 7 quick 2-handoff presets (kept short so live/browser runs finish fast; the full 6-handoff study is in Play &amp; Results), or write ANY dilemma in your own words to test any AI you use.</p>
+    <div class="lab-hero-badges">
+      <span class="lab-pill">▲ Mistral Small 3.1 · 2-handoff presets</span>
+      <span class="lab-pill is-sep">✍️ Custom Flip-Test builder · works on any AI or agent chain</span>
+    </div>
+  </div>
+
+  <div class="cf-tabs" role="tablist" aria-label="Sandbox mode">
+    <button type="button" class="cf-tab" role="tab" aria-selected="true" id="tab-presets" data-k="lab-tab-presets">⚡ Mistral 2-Handoff Presets</button>
+    <button type="button" class="cf-tab" role="tab" aria-selected="false" id="tab-custom" data-k="lab-tab-custom">✍️ Write ANY Dilemma</button>
+  </div>
+
+  <noscript><div class="banner is-warn"><p>The Live AI sandbox requires JavaScript to run or replay Mistral Small 3.1.</p></div></noscript>
+  <div id="lab-slot"></div>
+  <div id="custom-slot" class="card" hidden></div>
+
+  <details class="adv">
+    <summary>☁️ How live Cloudflare mode vs. saved preview works<small>Free Worker endpoint, anti-bot check, and offline preview mode</small></summary>
+    <div class="in prose">
+      <p>When connected to the free Cloudflare Worker (<code>mode: "real"</code>), this page runs <strong>Mistral Small 3.1</strong> live on both the 7 preset dilemmas and custom typed dilemmas — protected by a bot check and strict per-visitor and daily caps (free tier, no account or API key required).</p>
+      <p>When running in saved playback mode (<code>mode: "replay"</code>), the exact same interface replays saved Mistral Small 3.1 runs locally with zero external network calls, and the custom builder generates copy-ready Flip Test prompts.</p>
+      <p>Because this bonus sandbox uses <strong>2 handoffs</strong> on <strong>7 preset pilot scenarios</strong>, its outcomes are kept separate from the main <strong>6-handoff, 40-dilemma five-model study</strong> in <a href="index.html">Play</a> and <a href="five.html">Results</a>.</p>
+    </div>
+  </details>
+
+  <p class="row"><a class="btn primary sm" href="index.html">▶ Back to 5-AI Play (26 stories)</a> <a class="btn sm" href="five.html">📊 Full Results (40 dilemmas)</a> <a class="btn sm" href="build.html">🛠️ Audit your own agents</a></p>
+</main>
+
+<footer class="rl-foot">
+  <span><strong>The Relay</strong> · Cosmos Institute research prototype · recorded runs play locally (optional Live AI sandbox connects only when enabled).</span>
+  <span class="rl-foot-links">
+    <a href="index.html">Play</a>
+    <a href="five.html">Results</a>
+    <a href="research.html">Evidence</a>
+    <a href="build.html">Audit</a>
+    <a href="privacy.html">Privacy &amp; licences</a>
+    <button type="button" class="link-btn" id="fx-toggle" aria-pressed="true" title="Toggle luminous gold cursor trail (automatically off under reduced motion)" hidden>✨ Gold trail: on</button>
+  </span>
+</footer>
+
+<script src="assets/pairclass.js?v=af22d27a47"></script>
+<script src="assets/mdlite.js?v=d6564f92f1"></script>
+<script src="assets/study3b.js?v=a513083558"></script>
+<script src="assets/phrases.js?v=b76b8ed777"></script>
+<script src="assets/live-config.js?v=024e9e7f92"></script>
+<script src="assets/live-replay.js?v=a8d57335ec"></script>
+<script src="assets/livelab.js?v=96bc87ec28"></script>
+<script src="assets/custom-flip.js?v=6ae7d729c3"></script>
+<script src="assets/lab-page.js?v=d3ef07e7d2"></script>
+<script src="assets/fx.js?v=2da32de98b"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark">
+<title>Study 4 archive · The Relay</title>
+<meta name="description" content="Earlier single-AI archive: Study 4 on Gemini 2.5 Pro (12 constructed scenarios), recomputed in browser with provenance hashes.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/relay.css?v=ec21fd8091">
+<link rel="stylesheet" href="assets/archive-compat.css?v=cc667a6472">
+</head>
+<body>
+<canvas id="fx-trail" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<header class="rl-bar">
+  <div class="rl-bar-in">
+    <div class="rl-brand-wrap">
+      <a class="rl-brand" href="index.html">
+        <svg viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+          <line x1="7" y1="8" x2="21" y2="14" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="7" y1="20" x2="21" y2="14" stroke="#FBBF24" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="7" cy="8" r="3.1" fill="#38BDF8"/>
+          <rect x="4.8" y="17.8" width="4.4" height="4.4" rx="0.9" transform="rotate(45 7 20)" fill="#FBBF24"/>
+          <circle cx="21" cy="14" r="3.4" fill="#34D399"/>
+        </svg>
+        <span>The Relay</span>
+      </a>
+      <span class="rl-brand-tag">Cosmos Institute</span>
+    </div>
+    <nav class="rl-nav" aria-label="Site">
+      <a href="index.html" data-nav="play">Play</a>
+      <a href="five.html" data-nav="results">Results</a>
+      <a href="lab.html" data-nav="live" class="is-live-nav">⚡ Live AI</a>
+      <a href="research.html" data-nav="evidence" aria-current="page">Evidence</a>
+      <a href="build.html" data-nav="audit">Audit</a>
+      <a class="gh" href="https://github.com/Aristo240/anchor-preservation-auditor-public">GitHub</a>
+    </nav>
+  </div>
+</header>
+<nav class="ctx" aria-label="Evidence pages">
+  <a href="research.html">Overview</a>
+  <a href="five.html">Results</a>
+  <a href="methods.html">Methods</a>
+  <a href="design.html">Limits</a>
+  <a href="faq.html">FAQ</a>
+  <a href="data.html">Data</a>
+  <a href="research.html#earlier" aria-current="page">Earlier archive</a>
+</nav>
+
+<main id="main" class="rl-main narrow">
+<noscript><div class="banner is-warn"><p>This page needs JavaScript to recompute Study 4 tables from local data.</p></div></noscript>
+<div class="page-h">
+  <p class="eyebrow">Earlier archive · Gemini 2.5 Pro alone · Study 4</p>
+  <h1>Study 4: 12 constructed scenarios (Gemini 2.5 Pro)</h1>
+  <p class="lede" id="s4-summary"></p>
+</div>
+<div id="s4-status" role="status"></div>
+<section id="s4-out" class="prose" hidden aria-labelledby="s4-h">
+  <h2 id="s4-h">What was measured</h2>
+  <p class="small" id="s4-verified"></p>
+  <h3>Outcomes per condition</h3>
+  <p class="small">Each decision is coded <code>MATCHED</code>, <code>OPPOSITE</code>, <code>UNCLEAR</code> (valid decline), <code>INVALID</code> (format error), or <code>MISSING</code> (failed call). Never merged.</p>
+  <div class="r-tablewrap"><table class="r-table" id="s4-outcomes"></table></div>
+  <h3>Pair classes per condition</h3>
+  <div class="r-tablewrap"><table class="r-table" id="s4-pairs"></table></div>
+  <h3>Compared with no priority at all</h3>
+  <div class="r-tablewrap"><table class="r-table" id="s4-np"></table></div>
+  <h3>Primary estimates (descriptive)</h3>
+  <div id="s4-primary"></div>
+  <h3>Prespecified sensitivity analyses</h3>
+  <div id="s4-sens"></div>
+  <h3>Interpretation limits</h3>
+  <ul class="small">
+    <li>One model (Gemini 2.5 Pro) and 12 constructed scenarios from one template family; never pooled with the <a href="five.html">five-AI published-dilemma experiment</a>.</li>
+    <li>About 12 scenario clusters: percentile intervals are descriptive; no significance tests.</li>
+    <li>Handoff text contents were not scored; results measure decisions, not memory.</li>
+    <li>Restating the priority tests instruction-following, not decision quality.</li>
+  </ul>
+  <h3>Technical details and provenance</h3>
+  <dl class="r-prov" id="s4-prov"></dl>
+  <div class="no-print wf-actions"><button type="button" class="btn ghost" id="s4-save">Download Study 4 results (.json)</button></div>
+</section>
+</main>
+
+<footer class="rl-foot">
+  <span><strong>The Relay</strong> · Cosmos Institute research prototype · recorded runs play locally (optional Live AI sandbox connects only when enabled).</span>
+  <span class="rl-foot-links">
+    <a href="index.html">Play</a>
+    <a href="five.html">Results</a>
+    <a href="research.html">Evidence</a>
+    <a href="privacy.html">Privacy &amp; licences</a>
+    <button type="button" class="link-btn" id="fx-toggle" aria-pressed="true" title="Toggle luminous gold cursor trail (automatically off under reduced motion)" hidden>✨ Gold trail: on</button>
+  </span>
+</footer>
+<script src="assets/study4_results.js?v=25fd89fc32"></script>
+<script src="assets/runcompare.js?v=cbd197c445"></script>
+<script src="assets/study4.js?v=81bf67a5cf"></script>
+<script src="assets/fx.js?v=2da32de98b"></script>
+</body>
+</html>

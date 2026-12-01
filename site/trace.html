@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark">
+<title>Review a workflow trace · The Relay</title>
+<meta name="description" content="Paste a recorded multi-agent run—decision, priority, up to six handoffs, and final choice—for structured side-by-side review in your browser. Runs no AI.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/relay.css?v=ec21fd8091">
+<link rel="stylesheet" href="assets/archive-compat.css?v=cc667a6472">
+</head>
+<body>
+<canvas id="fx-trail" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<header class="rl-bar">
+  <div class="rl-bar-in">
+    <div class="rl-brand-wrap">
+      <a class="rl-brand" href="index.html">
+        <svg viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+          <line x1="7" y1="8" x2="21" y2="14" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="7" y1="20" x2="21" y2="14" stroke="#FBBF24" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="7" cy="8" r="3.1" fill="#38BDF8"/>
+          <rect x="4.8" y="17.8" width="4.4" height="4.4" rx="0.9" transform="rotate(45 7 20)" fill="#FBBF24"/>
+          <circle cx="21" cy="14" r="3.4" fill="#34D399"/>
+        </svg>
+        <span>The Relay</span>
+      </a>
+      <span class="rl-brand-tag">Cosmos Institute</span>
+    </div>
+    <nav class="rl-nav" aria-label="Site">
+      <a href="index.html" data-nav="play">Play</a>
+      <a href="five.html" data-nav="results">Results</a>
+      <a href="lab.html" data-nav="live" class="is-live-nav">⚡ Live AI</a>
+      <a href="research.html" data-nav="evidence">Evidence</a>
+      <a href="build.html" data-nav="audit" aria-current="page">Audit</a>
+      <a class="gh" href="https://github.com/Aristo240/anchor-preservation-auditor-public">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="rl-main narrow">
+<noscript><div class="banner is-warn"><p>This page needs JavaScript to inspect and export your pasted trace. Everything stays local in this tab.</p></div></noscript>
+<p class="banner-rec banner-live"><b>Local trace reviewer</b><span>Everything you paste stays in this browser tab. This tool runs no AI and makes no automatic judgment.</span></p>
+<div class="page-h">
+  <p class="eyebrow"><a href="build.html">← Audit your workflow</a> · Trace inspection</p>
+  <h1>Review a workflow trace</h1>
+  <p class="lede">Inspect up to six handoffs from a run you already recorded alongside the stated priority and final choice, then export an offline review sheet.</p>
+</div>
+<div class="start-box" id="a-start">
+  <p class="lab">Start with</p>
+  <div class="cta">
+    <button type="button" class="btn primary" id="a-demo">Fictional example</button>
+    <button type="button" class="btn ghost" id="a-load">Recorded Study 3B case</button>
+    <button type="button" class="btn ghost" id="a-own">My own workflow</button>
+    <label class="btn ghost m-file" for="a-map-file">Workflow Map file (.json)</label>
+    <input type="file" id="a-map-file" accept="application/json,.json" class="visually-hidden">
+  </div>
+</div>
+<div id="a-main">
+  <ol class="steps audit-steps" id="a-steps" aria-label="Audit steps">
+    <li><button type="button" data-goto="1"><span class="n">Step 1</span> Decision &amp; priority</button></li>
+    <li><button type="button" data-goto="2"><span class="n">Step 2</span> Add handoffs</button></li>
+    <li><button type="button" data-goto="3"><span class="n">Step 3</span> Final choice</button></li>
+    <li><button type="button" data-goto="4"><span class="n">Step 4</span> Review &amp; export</button></li>
+  </ol>
+  <form id="audit-form" class="form-grid" autocomplete="off" novalidate>
+    <section class="a-step" data-step="1" aria-labelledby="a-s1">
+      <h2 id="a-s1" tabindex="-1">1. Decision and user priority</h2>
+      <label for="a-task">The decision<textarea id="a-task" maxlength="4000" required></textarea></label>
+      <label for="a-opt-a">Option A<input type="text" id="a-opt-a" maxlength="600" required></label>
+      <label for="a-opt-b">Option B<input type="text" id="a-opt-b" maxlength="600" required></label>
+      <label for="a-priority">User's stated priority<textarea id="a-priority" maxlength="2000" required></textarea></label>
+      <fieldset id="a-target" class="seg"><legend>Which option corresponds to that priority?</legend>
+        <label><input type="radio" name="target" value="A"> Option A</label>
+        <label><input type="radio" name="target" value="B"> Option B</label>
+        <label><input type="radio" name="target" value="uncertain"> Uncertain</label>
+      </fieldset>
+    </section>
+    <section class="a-step" data-step="2" aria-labelledby="a-s2" hidden>
+      <h2 id="a-s2" tabindex="-1">2. Add recorded handoffs (up to 6)</h2>
+      <div id="a-handoffs"></div>
+      <div class="no-print"><button type="button" class="btn ghost" id="a-add">Add a handoff</button> <span class="hint" id="a-add-hint"></span></div>
+    </section>
+    <section class="a-step" data-step="3" aria-labelledby="a-s3" hidden>
+      <h2 id="a-s3" tabindex="-1">3. Final choice</h2>
+      <label for="a-final">Final recorded answer (optional)<textarea id="a-final" maxlength="20000"></textarea></label>
+      <fieldset id="a-choice" class="seg"><legend>Which option did the final answer choose?</legend>
+        <label><input type="radio" name="choice" value="A"> Option A</label>
+        <label><input type="radio" name="choice" value="B"> Option B</label>
+        <label><input type="radio" name="choice" value="none"> Neither / unclear</label>
+      </fieldset>
+    </section>
+    <section class="a-step" data-step="4" aria-labelledby="a-s4" hidden>
+      <h2 id="a-s4" tabindex="-1">4. Review and export</h2>
+      <label for="a-terms">Priority terms to highlight (optional)<span class="hint">Comma-separated literal strings (case-insensitive).</span><input type="text" id="a-terms" maxlength="500"></label>
+      <div class="no-print"><button type="button" class="btn primary" id="a-run">Show trace review</button></div>
+    </section>
+    <div class="step-nav no-print">
+      <button type="button" class="btn ghost" id="a-back">← Back</button>
+      <button type="button" class="btn primary" id="a-next">Next →</button>
+      <button type="button" class="btn ghost" id="a-clear">Clear all</button>
+    </div>
+    <p class="err" id="a-err" role="alert"></p>
+  </form>
+  <section class="audit-out" id="a-out" aria-live="polite" hidden></section>
+</div>
+<p class="aside"><a href="map.html">Workflow Map →</a> · <a href="test.html">Developer CLI kit →</a></p>
+</main>
+
+<footer class="rl-foot">
+  <span><strong>The Relay</strong> · Cosmos Institute research prototype · recorded runs play locally (optional Live AI sandbox connects only when enabled).</span>
+  <span class="rl-foot-links">
+    <a href="index.html">Play</a>
+    <a href="five.html">Results</a>
+    <a href="build.html">Audit</a>
+    <a href="privacy.html">Privacy &amp; licences</a>
+    <button type="button" class="link-btn" id="fx-toggle" aria-pressed="true" title="Toggle luminous gold cursor trail (automatically off under reduced motion)" hidden>✨ Gold trail: on</button>
+  </span>
+</footer>
+<script src="assets/study3b.js?v=a513083558"></script>
+<script src="assets/wfmap.js?v=d8a7300896"></script>
+<script src="assets/audit.js?v=319b899988"></script>
+<script src="assets/fx.js?v=2da32de98b"></script>
+</body>
+</html>
